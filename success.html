@@ -1,0 +1,393 @@
+<html data-type="html" data-identifier="599fb0cc-1d58-4d05-a67d-d61ea24dc79c" data-title="Shristi – success.html (Fixed v4)" data-version="4" width="1440" height="900" lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;--accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;--shadow:0 12px 40px rgba(74,59,50,.08);--header-bg:rgba(253,251,247,.9);--transition:all .4s cubic-bezier(.25,.8,.25,1);--error:#e74c3c;--success:#2ecc71;}
+[data-theme="dark"]{--bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;--accent:#9fa889;--soft:#38322e;--card-bg:#24211f;--shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);}
+html{overflow-x:hidden;}*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s;}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px;}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer;}a:hover{color:var(--primary);}
+ul{list-style:none;}img{max-width:100%;height:auto;}
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none;}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s;}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent;}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002;}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s;}
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap;}
+.toast.show{bottom:40px;}.toast.success{background:var(--success);color:#fff;}
+.email-status-panel{position:fixed;top:90px;right:-450px;width:360px;max-width:calc(100vw - 28px);background:var(--card-bg);border-radius:14px;box-shadow:0 20px 50px rgba(74,59,50,.2),0 0 0 1px rgba(192,126,91,.15);z-index:3000;overflow:hidden;transition:right .65s cubic-bezier(.22,1,.36,1);}
+.email-status-panel.show{right:20px;}
+.email-status-panel.success-email .esp-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));}
+.email-status-panel.error-email .esp-header{background:linear-gradient(135deg,#c0905b,#a07040);}
+.esp-header{padding:16px 20px;display:flex;align-items:center;gap:12px;position:relative;}
+.esp-icon{font-size:1.8rem;flex-shrink:0;}
+.esp-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;line-height:1.3;}
+.esp-subtitle{font-size:.78rem;color:rgba(255,255,255,.8);margin-top:2px;}
+.esp-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;border-radius:50%;width:26px;height:26px;color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.esp-close:hover{background:rgba(255,255,255,.35);}
+.esp-body{padding:18px 20px;}
+.esp-email{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:8px;word-break:break-all;}
+.esp-message{font-size:.88rem;color:var(--accent);line-height:1.65;}
+.esp-order{display:inline-block;background:rgba(192,126,91,.12);color:var(--primary);padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700;margin-top:10px;border:1px solid rgba(192,126,91,.25);}
+.esp-footer{padding:12px 20px;border-top:1px solid var(--soft);display:flex;gap:10px;}
+.esp-footer a{font-size:.82rem;color:var(--primary);font-weight:600;flex:1;text-align:center;padding:8px;border-radius:6px;background:rgba(192,126,91,.08);transition:.2s;}
+.esp-footer a:hover{background:rgba(192,126,91,.18);}
+.order-confirmed-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(46,204,113,.12);color:#27ae60;padding:6px 18px;border-radius:20px;font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(46,204,113,.25);margin-bottom:22px;}
+.email-popup{position:fixed;top:90px;right:-400px;width:320px;background:var(--card-bg);border-left:4px solid var(--primary);border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.2);z-index:2001;padding:20px;transition:right .6s cubic-bezier(.25,.8,.25,1);}
+.email-popup.show{right:20px;}
+.email-popup-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;border-bottom:1px solid var(--soft);padding-bottom:10px;font-weight:bold;font-family:'Playfair Display',serif;font-size:1.1rem;}
+.email-popup-body{font-size:.9rem;color:var(--text);line-height:1.5;}
+.email-popup-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--accent);}
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3);}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff;}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none;}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg);}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none;}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0;}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1);}
+.reveal.active{opacity:1;transform:translateY(0);}
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;}
+.logo-container{display:flex;align-items:center;gap:15px;}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover;}
+.logo-text h1{font-size:2rem;line-height:1;}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+nav{display:flex;align-items:center;gap:30px;}
+nav ul{display:flex;gap:35px;align-items:center;}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600;}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s cubic-bezier(.25,.8,.25,1);}
+nav a:hover::after,nav a.active::after{width:100%;}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s;}
+.profile-avatar::after{display:none!important;}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important;}
+.controls{display:flex;align-items:center;gap:15px;}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer;}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1);}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg);}
+.cart-wrapper{position:relative;}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer;}
+.checkout-stepper{display:flex;justify-content:center;align-items:center;margin:40px auto 60px;max-width:800px;position:relative;}
+.checkout-stepper::before{content:'';position:absolute;top:50%;left:10%;right:10%;height:2px;background:var(--primary);z-index:1;transform:translateY(-50%);}
+.step-item{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--bg);padding:0 15px;}
+.step-circle{width:40px;height:40px;border-radius:50%;background:var(--card-bg);border:2px solid var(--soft);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--accent);transition:all .35s;font-family:'Playfair Display',serif;}
+.step-item.completed .step-circle{border-color:var(--primary);background:var(--card-bg);color:var(--primary);}
+.step-item.active .step-circle{border-color:var(--primary);background:var(--primary);color:#fff;}
+.step-label{font-size:.9rem;font-family:'Playfair Display',serif;color:var(--accent);font-weight:bold;}
+.step-item.completed .step-label,.step-item.active .step-label{color:var(--primary);}
+.centered-content{text-align:center;max-width:800px;margin:40px auto 80px;padding:0 5%;position:relative;}
+.success-icon{font-size:6rem;margin-bottom:20px;animation:bounce 2s infinite ease-in-out;display:inline-block;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.receipt-card{background:var(--card-bg);border:1px solid var(--soft);border-radius:16px;padding:40px;margin:50px auto;max-width:700px;box-shadow:var(--shadow);text-align:left;}
+.receipt-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--soft);}
+.receipt-row:last-child{border-bottom:none;}
+.receipt-label{color:var(--accent);font-size:.95rem;}
+.receipt-value{font-weight:700;font-size:1rem;text-align:right;}
+.order-items-strip{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 10px;padding:20px;background:var(--bg);border-radius:12px;border:1px solid var(--soft);}
+.order-item-thumb{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;}
+.order-item-thumb img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.1);}
+.next-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:800px;margin:50px auto;}
+.next-step-card{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);transition:var(--transition);}
+.next-step-card:hover{transform:translateY(-6px);border-color:var(--primary);}
+.step-num-icon{font-size:2rem;margin-bottom:12px;}
+.next-step-card h4{font-size:1.1rem;margin-bottom:8px;}
+.next-step-card p{font-size:.88rem;color:var(--accent);line-height:1.6;}
+.confetti-piece{position:fixed;pointer-events:none;z-index:9998;border-radius:2px;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;margin-top:80px;}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600;flex-wrap:wrap;}
+@media(max-width:900px){nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft);z-index:999;}nav ul.show{display:flex;}.mobile-menu-btn{display:block;}.checkout-stepper::before{display:none;}.checkout-stepper{gap:10px;}.step-item{background:transparent;}.centered-content h2{font-size:3rem;}.receipt-card{padding:24px 18px;}}
+@media(max-width:600px){.centered-content h2{font-size:2.4rem;}.success-icon{font-size:4.5rem;}.next-steps{grid-template-columns:1fr 1fr;}.email-status-panel{width:calc(100% - 28px);top:auto;bottom:20px;right:-110%;}.email-status-panel.show{right:14px;}}
+@media(max-width:380px){.next-steps{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+<div id="email-popup" class="email-popup">
+  <button class="email-popup-close" id="close-email-popup">×</button>
+  <div class="email-popup-header"><span>📧</span><span id="email-popup-title">New Email</span></div>
+  <div class="email-popup-body" id="email-popup-body"></div>
+</div>
+<div id="email-status-panel" class="email-status-panel">
+  <div class="esp-header">
+    <span class="esp-icon" id="esp-icon">📧</span>
+    <div><div class="esp-title" id="esp-title">Order Confirmation Email</div><div class="esp-subtitle" id="esp-subtitle">Checking delivery status…</div></div>
+    <button class="esp-close" id="esp-close">×</button>
+  </div>
+  <div class="esp-body">
+    <div class="esp-email" id="esp-email"></div>
+    <div class="esp-message" id="esp-message"></div>
+    <span class="esp-order" id="esp-order-id"></span>
+  </div>
+  <div class="esp-footer">
+    <a href="order-details.html" id="esp-track-link">📦 Track Order</a>
+    <a href="catalog.html">🛍️ Shop More</a>
+  </div>
+</div>
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="catalog.html">Catalog</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none"><a href="profile.html" class="profile-avatar" id="header-avatar">U</a></li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper"><span style="font-size:1.4rem">♥</span><span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span></a>
+      <a href="cart.html" class="icon-btn cart-wrapper">🛒<span id="cart-count" class="cart-badge">0</span></a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+<div class="checkout-stepper reveal">
+  <div class="step-item completed"><div class="step-circle">✓</div><div class="step-label">Cart</div></div>
+  <div class="step-item completed"><div class="step-circle">✓</div><div class="step-label">Address</div></div>
+  <div class="step-item completed"><div class="step-circle">✓</div><div class="step-label">Payment</div></div>
+  <div class="step-item active"><div class="step-circle">✓</div><div class="step-label">Done</div></div>
+</div>
+<div class="centered-content reveal" id="success-wrap">
+  <div class="success-icon">✨</div>
+  <h2 style="font-size:4rem;margin-bottom:15px">Order Confirmed!</h2>
+  <p style="font-size:1.25rem;margin-bottom:10px">Your order ID is <strong style="color:var(--primary)">#SHR-<span id="order-id-display">------</span></strong></p>
+  <p style="margin-bottom:22px;color:var(--accent);font-size:1.05rem">A confirmation email has been sent to <strong id="order-email-display" style="color:var(--text)">your email address</strong></p>
+  <div class="order-confirmed-badge"><span>✅</span><span id="email-sent-status">Confirmation Email Dispatched</span></div>
+  <div class="receipt-card reveal" id="receipt-card">
+    <h3 style="font-size:1.6rem;margin-bottom:20px;font-family:'Playfair Display',serif">🧾 Order Receipt</h3>
+    <div class="order-items-strip" id="receipt-items"></div>
+    <div class="receipt-row"><span class="receipt-label">Order Number</span><span class="receipt-value" style="color:var(--primary)">#SHR-<span id="r-id">------</span></span></div>
+    <div class="receipt-row"><span class="receipt-label">Order Date</span><span class="receipt-value" id="r-date">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Deliver to</span><span class="receipt-value" id="r-addr">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Items Subtotal</span><span class="receipt-value" id="r-sub">₹0</span></div>
+    <div class="receipt-row" id="r-disc-row" style="display:none"><span class="receipt-label" id="r-disc-lbl">Discount</span><span class="receipt-value" style="color:var(--success)" id="r-disc">−₹0</span></div>
+    <div class="receipt-row"><span class="receipt-label">Shipping</span><span class="receipt-value" id="r-ship">Free</span></div>
+    <div class="receipt-row"><span class="receipt-label">Payment Method</span><span class="receipt-value" id="r-payment">—</span></div>
+    <div class="receipt-row" style="margin-top:8px"><span style="font-size:1.2rem;font-weight:700;font-family:'Playfair Display',serif">Total Paid</span><span style="font-size:1.4rem;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif" id="r-total">₹0</span></div>
+  </div>
+  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+    <a href="order-details.html" class="ripple-btn" style="padding:16px 40px;font-size:1.2rem">📦 Track Your Order</a>
+    <a href="catalog.html" class="ripple-btn ripple-btn-outline" style="padding:16px 40px;font-size:1.2rem">Continue Shopping</a>
+  </div>
+  <h3 style="font-size:2rem;margin:60px 0 10px">What happens next?</h3>
+  <div class="next-steps reveal">
+    <div class="next-step-card"><div class="step-num-icon">🤲</div><h4>Artisan Preparation</h4><p>Your order is passed to our artisans who begin the careful preparation process.</p></div>
+    <div class="next-step-card"><div class="step-num-icon">🔥</div><h4>Kiln Firing</h4><p>Each piece is fired at high temperatures to achieve its final form and glaze.</p></div>
+    <div class="next-step-card"><div class="step-num-icon">📦</div><h4>Eco Packaging</h4><p>Your pottery is individually wrapped in compostable kraft packaging.</p></div>
+    <div class="next-step-card"><div class="step-num-icon">🚚</div><h4>Delivered to You</h4><p>Shipped with care. Estimated delivery in 5–7 business days.</p></div>
+  </div>
+</div>
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links"><a href="index.html">Home</a><a href="catalog.html">Catalog</a><a href="wishlist.html">Wishlist</a><a href="about.html">About</a></div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  const user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+  const order    = JSON.parse(localStorage.getItem('shristi_last_order'))|| null;
+  const FB = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=100';
+
+  const st = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', st);
+  const tb = document.getElementById('theme-toggle');
+  tb.textContent = st === 'dark' ? '☀️' : '🌙';
+  tb.addEventListener('click', function () {
+    const c = document.documentElement.getAttribute('data-theme');
+    const n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  const cc = document.getElementById('cart-count');
+  const wc = document.getElementById('wishlist-count');
+  if (cc) cc.textContent = '0';
+  if (wc) wc.textContent = wishlist.length;
+
+  const ai = document.getElementById('nav-auth-item');
+  const pi = document.getElementById('nav-profile-item');
+  const av = document.getElementById('header-avatar');
+  if (user) { if(ai)ai.style.display='none'; if(pi)pi.style.display='block'; if(av)av.textContent=user.name.charAt(0).toUpperCase(); }
+
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    const ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  function simulateEmail(title, body) {
+    document.getElementById('email-popup-title').textContent = title;
+    document.getElementById('email-popup-body').innerHTML = body;
+    const p = document.getElementById('email-popup');
+    p.classList.add('show');
+    setTimeout(() => { if (p && !p.matches(':hover')) p.classList.remove('show'); }, 9000);
+  }
+  document.getElementById('close-email-popup').addEventListener('click', () => {
+    document.getElementById('email-popup').classList.remove('show');
+  });
+
+  /* ── Render receipt ── */
+  if (order) {
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    set('order-id-display', order.id);
+    set('r-id',    order.id);
+    set('r-date',  order.date || new Date().toLocaleDateString('en-IN'));
+    set('r-sub',   '₹' + (order.subtotal || 0).toLocaleString('en-IN'));
+    set('r-total', '₹' + (order.finalTotal || 0).toLocaleString('en-IN'));
+
+    const payLabels = { card:'Credit / Debit Card', upi:'UPI', netbanking:'Net Banking', cod:'Cash on Delivery' };
+    set('r-payment', payLabels[order.paymentMethod] || order.paymentMethod || '—');
+
+    /* ════════════════════════════════════════════════════════════
+       FIX: SHIPPING AMOUNT — Use order.shippingCost (number)
+       NOT order.shipping (which is the address object)
+       order.shippingCost is saved by checkout.html v3
+    ════════════════════════════════════════════════════════════ */
+    const rs = document.getElementById('r-ship');
+    if (rs) {
+      const shippingCost = typeof order.shippingCost === 'number' ? order.shippingCost : 0;
+      rs.textContent = shippingCost === 0 ? 'Free' : '₹' + shippingCost.toLocaleString('en-IN');
+      rs.style.color = shippingCost === 0 ? 'var(--success)' : 'var(--text)';
+      console.log('[Receipt] ✅ Shipping cost displayed:', shippingCost === 0 ? 'Free' : '₹' + shippingCost);
+    }
+    /* ════════════════════════════════════════════════════════════
+       END SHIPPING FIX
+    ════════════════════════════════════════════════════════════ */
+
+    /* Address — order.shipping is still the address object (unchanged) */
+    if (order.shipping && order.shipping.addr) {
+      const sa = order.shipping;
+      set('r-addr', (sa.addr || '') + ', ' + (sa.city || '') + ' - ' + (sa.pin || ''));
+    }
+
+    if (order.discount > 0) {
+      const dr = document.getElementById('r-disc-row');
+      if (dr) dr.style.display = 'flex';
+      set('r-disc', '−₹' + order.discount.toLocaleString('en-IN'));
+      set('r-disc-lbl', 'Discount (' + (order.discountLabel || '') + ')');
+    }
+
+    const strip = document.getElementById('receipt-items');
+    if (strip && order.items && order.items.length) {
+      strip.innerHTML = order.items.map(item => `
+        <div class="order-item-thumb">
+          <img src="${item.img}" onerror="this.src='${FB}'" alt="${item.name}">
+          <div>
+            <p style="font-size:.9rem;font-weight:700;margin-bottom:2px">${item.name}</p>
+            <p style="font-size:.8rem;color:var(--accent)">Qty: ${item.qty} × ₹${item.price.toLocaleString('en-IN')}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    if (order.shipping && order.shipping.email) {
+      const ed = document.getElementById('order-email-display');
+      if (ed) ed.textContent = order.shipping.email;
+    }
+  } else {
+    const rc = document.getElementById('receipt-card');
+    if (rc) rc.innerHTML = '<p style="color:var(--accent);text-align:center;padding:20px">No recent order found. <a href="catalog.html" style="color:var(--primary)">Shop now →</a></p>';
+  }
+
+  /* ── EmailJS Status Notification ── */
+  function checkAndShowEmailStatus() {
+    const statusRaw = localStorage.getItem('shristi_email_status');
+    if (!statusRaw) { console.log('[EmailJS] No email status in localStorage.'); return; }
+    let emailStatus;
+    try { emailStatus = JSON.parse(statusRaw); } catch (e) { return; }
+    localStorage.removeItem('shristi_email_status');
+    console.log('[EmailJS] Status:', emailStatus);
+
+    const panel    = document.getElementById('email-status-panel');
+    const icon     = document.getElementById('esp-icon');
+    const title    = document.getElementById('esp-title');
+    const subtitle = document.getElementById('esp-subtitle');
+    const emailEl  = document.getElementById('esp-email');
+    const msgEl    = document.getElementById('esp-message');
+    const orderEl  = document.getElementById('esp-order-id');
+
+    if (emailStatus.sent) {
+      console.log('[EmailJS] ✅ Email was sent to:', emailStatus.email);
+      panel.classList.add('success-email');
+      icon.textContent = '📧'; title.textContent = 'Confirmation Email Sent!'; subtitle.textContent = 'Check your inbox';
+      emailEl.textContent = emailStatus.email || '';
+      msgEl.innerHTML = 'Your order confirmation has been sent. Keep this email for records and easy order tracking.';
+      orderEl.textContent = emailStatus.orderId || '';
+      const badge = document.getElementById('email-sent-status');
+      if (badge) badge.textContent = '✅ Confirmation Email Sent to ' + (emailStatus.email || '');
+    } else {
+      console.warn('[EmailJS] ❌ Email not delivered. Reason:', emailStatus.reason);
+      panel.classList.add('error-email');
+      icon.textContent = '⚠️'; title.textContent = 'Email Notice'; subtitle.textContent = 'Your order is confirmed';
+      emailEl.textContent = emailStatus.email || '';
+      msgEl.innerHTML = `Your order was placed! We couldn't send a confirmation email. Contact <a href="mailto:support@shristi.com" style="color:var(--primary)">support@shristi.com</a> if needed.`;
+      orderEl.textContent = emailStatus.orderId || '';
+      const badge = document.getElementById('email-sent-status');
+      if (badge) { badge.textContent = '⚠️ Email failed — Order is still confirmed'; badge.closest('.order-confirmed-badge').style.background = 'rgba(192,126,91,.12)'; badge.closest('.order-confirmed-badge').style.color = 'var(--primary)'; }
+    }
+
+    const showDelay = setTimeout(() => { panel.classList.add('show'); }, 2500);
+    const autoHide  = setTimeout(() => panel.classList.remove('show'), 12500);
+    document.getElementById('esp-close').addEventListener('click', () => { clearTimeout(showDelay); clearTimeout(autoHide); panel.classList.remove('show'); }, { once: true });
+    if (emailStatus.orderId && order) { const tl = document.getElementById('esp-track-link'); if (tl) tl.href = 'order-details.html?id=' + order.id; }
+  }
+  checkAndShowEmailStatus();
+
+  /* ── Confetti ── */
+  const colors = ['#c07e5b','#a66645','#8f9779','#eadbc8','#d48b68','#b87555','#fff'];
+  setTimeout(() => {
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div'); el.className = 'confetti-piece';
+        const size = Math.random() * 10 + 6;
+        el.style.cssText = 'width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';left:'+(Math.random()*100)+'vw;top:-20px;border-radius:'+(Math.random()>.5?'50%':'2px')+';animation-duration:'+(Math.random()*2+2)+'s;animation-delay:0s';
+        document.body.appendChild(el); setTimeout(() => el.remove(), 4500);
+      }, i * 30);
+    }
+  }, 400);
+
+  if (order) {
+    setTimeout(() => {
+      simulateEmail('Order Confirmed! 🎉',
+        '<h3 style="color:var(--primary);margin-bottom:8px">Your order is placed! 🏺</h3>' +
+        '<p>Order <strong>#SHR-' + order.id + '</strong> confirmed.</p>' +
+        '<p style="margin-top:8px;font-weight:bold">Total: ₹' + (order.finalTotal||0).toLocaleString('en-IN') + '</p>' +
+        '<a href="order-details.html" style="display:inline-block;margin-top:14px;background:var(--primary);color:#fff;padding:8px 18px;border-radius:5px;font-family:\'Playfair Display\',serif;font-weight:600">Track Order</a>'
+      );
+    }, 1500);
+  }
+
+  const pb = document.getElementById('scroll-progress');
+  function triggerReveals() { document.querySelectorAll('.reveal').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('active'); }); }
+  window.addEventListener('scroll', () => { const dh=document.documentElement.scrollHeight-window.innerHeight; if(pb&&dh>0)pb.style.width=(window.scrollY/dh*100)+'%'; triggerReveals(); }, { passive:true });
+  setTimeout(triggerReveals, 100);
+
+  const dot = document.getElementById('cursor-dot'); const ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', e => { dot.style.left=ring.style.left=e.clientX+'px'; dot.style.top=ring.style.top=e.clientY+'px'; });
+    document.addEventListener('mouseover', e => { ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea')); });
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.ripple-btn'); if (!btn) return;
+    const sp = document.createElement('span'); const d = Math.max(btn.clientWidth,btn.clientHeight); const r = btn.getBoundingClientRect();
+    sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    sp.classList.add('ripple-effect'); btn.appendChild(sp); setTimeout(() => sp.remove(), 600);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
+
+</body></html>

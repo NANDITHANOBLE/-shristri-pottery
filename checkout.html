@@ -1,0 +1,648 @@
+<html data-type="html" data-identifier="2e71e0c5-6365-451c-a55b-0b819d62a93d" data-title="Shristi – checkout.html (EmailJS v3 Fixed)" data-version="3" width="1440" height="900" lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{--bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;--accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;--shadow:0 12px 40px rgba(74,59,50,.08);--header-bg:rgba(253,251,247,.9);--transition:all .4s cubic-bezier(.25,.8,.25,1);--error:#e74c3c;--success:#2ecc71;}
+[data-theme="dark"]{--bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;--accent:#9fa889;--soft:#38322e;--card-bg:#24211f;--shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif}
+.toast.show{bottom:40px}
+.toast.error{background:var(--error);color:#fff}
+.toast.success{background:var(--success);color:#fff}
+.email-toast{position:fixed;top:90px;right:-420px;width:340px;background:var(--card-bg);border-left:4px solid var(--primary);border-radius:10px;box-shadow:0 15px 35px rgba(0,0,0,.2);z-index:3000;padding:20px 24px;transition:right .6s cubic-bezier(.25,.8,.25,1)}
+.email-toast.show{right:20px}
+.email-toast-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--soft);font-weight:bold;font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--text)}
+.email-toast-body{font-size:.9rem;color:var(--text);line-height:1.6}
+.email-toast-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--accent);transition:color .2s}
+.email-toast-close:hover{color:var(--text)}
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-btn:disabled{background-color:var(--soft);color:var(--accent);cursor:not-allowed;box-shadow:none;transform:none}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+.checkout-stepper{display:flex;justify-content:center;align-items:center;margin:40px auto 60px;max-width:800px;position:relative}
+.checkout-stepper::before{content:'';position:absolute;top:50%;left:10%;right:10%;height:2px;background:var(--soft);z-index:1;transform:translateY(-50%)}
+.step-item{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--bg);padding:0 15px;transition:background .4s}
+.step-circle{width:40px;height:40px;border-radius:50%;background:var(--card-bg);border:2px solid var(--soft);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--accent);transition:all .35s}
+.step-item.active .step-circle{border-color:var(--primary);background:var(--primary);color:#fff}
+.step-item.completed .step-circle{border-color:var(--primary);background:var(--card-bg);color:var(--primary)}
+.step-label{font-size:.9rem;font-family:'Playfair Display',serif;color:var(--accent);font-weight:bold}
+.step-item.active .step-label,.step-item.completed .step-label{color:var(--primary)}
+.form-container{max-width:750px;margin:20px auto 80px;background:var(--card-bg);padding:50px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--soft);position:relative;overflow:hidden}
+.form-container h2{margin-bottom:30px;color:var(--primary);font-size:2.5rem}
+.input-group{margin-bottom:22px;text-align:left;position:relative}
+.input-group label{display:block;margin-bottom:8px;font-size:.95rem;font-weight:600;color:var(--text)}
+.input-group input,.input-group select,.input-group textarea{width:100%;padding:14px;border:2px solid var(--soft);border-radius:8px;font-family:'Lora',serif;font-size:1rem;background:var(--bg);color:var(--text);transition:all .3s}
+.input-group input:focus,.input-group select:focus,.input-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 5px rgba(192,126,91,.1),0 0 10px rgba(192,126,91,.2);transform:translateY(-2px)}
+.input-group input.error-field{border-color:var(--error);animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.field-error{font-size:.8rem;color:var(--error);margin-top:5px;display:none;font-weight:600}
+.field-error.show{display:block}
+.form-row{display:flex;gap:20px;margin-bottom:0}
+.form-row .input-group{flex:1;margin-bottom:22px}
+.checkout-layout{display:flex;gap:40px;align-items:flex-start;max-width:1150px;margin:0 auto 80px;padding:0 5%}
+.checkout-main{flex:1.4}
+.checkout-sidebar{flex:1;min-width:300px;position:sticky;top:100px}
+.order-mini{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;padding:30px;box-shadow:var(--shadow)}
+.order-mini h3{font-size:1.4rem;margin-bottom:20px;font-family:'Playfair Display',serif}
+.mini-item{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--soft)}
+.mini-item:last-of-type{border-bottom:none}
+.mini-img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.mini-name{font-size:.95rem;font-weight:600;margin-bottom:3px}
+.mini-qty{font-size:.82rem;color:var(--accent)}
+.mini-price{font-size:.95rem;color:var(--primary);font-weight:700;margin-left:auto;white-space:nowrap}
+.pay-methods{text-align:left;margin-bottom:28px;background:var(--bg);padding:22px;border-radius:12px;border:1px solid var(--soft)}
+.pay-option{display:flex;align-items:center;gap:12px;margin-bottom:18px;cursor:pointer;font-size:1.1rem;font-weight:600;padding:12px;border-radius:8px;transition:.3s;border:2px solid transparent}
+.pay-option:last-child{margin-bottom:0}
+.pay-option:hover{background:var(--soft)}
+.pay-option.selected{border-color:var(--primary);background:rgba(192,126,91,.08)}
+.pay-option input[type="radio"]{width:18px;height:18px;accent-color:var(--primary)}
+#card-section{animation:fadeSlideIn .4s ease}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-preview{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:16px;padding:28px 30px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden;min-height:160px;box-shadow:0 10px 30px rgba(192,126,91,.35)}
+.card-preview::before{content:'';position:absolute;top:-30px;right:-30px;width:180px;height:180px;background:rgba(255,255,255,.08);border-radius:50%}
+.card-preview::after{content:'';position:absolute;bottom:-40px;right:40px;width:130px;height:130px;background:rgba(255,255,255,.05);border-radius:50%}
+.card-chip{font-size:1.8rem;margin-bottom:18px;display:block}
+.card-num-display{font-size:1.25rem;letter-spacing:4px;margin-bottom:18px;font-family:'Playfair Display',serif}
+.card-bottom{display:flex;justify-content:space-between;font-size:.85rem;opacity:.85}
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+@media(max-width:1000px){.checkout-layout{flex-direction:column}.checkout-sidebar{position:static;width:100%}}
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .checkout-stepper::before{display:none}
+  .checkout-stepper{gap:10px}
+  .step-item{background:transparent}
+  .form-container{padding:30px 20px}
+  .form-row{flex-direction:column;gap:0}
+}
+@media(max-width:480px){.email-toast{width:calc(100% - 28px);right:-110%;top:auto;bottom:-200px}.email-toast.show{right:14px;bottom:20px}}
+</style>
+</head>
+<body>
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+<div id="email-toast" class="email-toast">
+  <button class="email-toast-close" id="email-toast-close">×</button>
+  <div class="email-toast-header"><span id="email-toast-icon">📧</span><span id="email-toast-title">Email Status</span></div>
+  <div class="email-toast-body" id="email-toast-body"></div>
+</div>
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none"><a href="profile.html" class="profile-avatar" id="header-avatar">U</a></li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper"><span style="font-size:1.4rem">♥</span><span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span></a>
+      <a href="cart.html" class="icon-btn cart-wrapper">🛒<span id="cart-count" class="cart-badge">0</span></a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+<div class="checkout-stepper reveal" id="stepper">
+  <div class="step-item completed" id="step1"><div class="step-circle">✓</div><div class="step-label">Cart</div></div>
+  <div class="step-item active" id="step2"><div class="step-circle">2</div><div class="step-label">Address</div></div>
+  <div class="step-item" id="step3"><div class="step-circle">3</div><div class="step-label">Payment</div></div>
+  <div class="step-item" id="step4"><div class="step-circle">4</div><div class="step-label">Done</div></div>
+</div>
+<div class="checkout-layout">
+  <div class="checkout-main">
+    <div id="section-address">
+      <div class="form-container reveal">
+        <h2>Shipping Details</h2>
+        <form id="address-form" novalidate="">
+          <div class="form-row">
+            <div class="input-group"><label for="chk-fname">First Name</label><input type="text" id="chk-fname" placeholder="Priya" required=""><p class="field-error" id="err-fname">Please enter your first name.</p></div>
+            <div class="input-group"><label for="chk-lname">Last Name</label><input type="text" id="chk-lname" placeholder="Sharma" required=""><p class="field-error" id="err-lname">Please enter your last name.</p></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group"><label for="chk-email">Email Address</label><input type="email" id="chk-email" placeholder="you@example.com" required=""><p class="field-error" id="err-email">Please enter a valid email.</p></div>
+            <div class="input-group"><label for="chk-phone">Phone Number</label><input type="tel" id="chk-phone" placeholder="+91 98765 43210" required=""><p class="field-error" id="err-phone">Enter a valid 10-digit Indian number.</p></div>
+          </div>
+          <div class="input-group"><label for="chk-address">Street Address</label><input type="text" id="chk-address" placeholder="Flat / House No., Street Name" required=""><p class="field-error" id="err-address">Please enter your street address.</p></div>
+          <div class="input-group"><label for="chk-address2">Landmark / Apartment <span style="font-weight:400;opacity:.6">(optional)</span></label><input type="text" id="chk-address2" placeholder="Near, Landmark, Suite…"></div>
+          <div class="form-row">
+            <div class="input-group"><label for="chk-city">City</label><input type="text" id="chk-city" placeholder="Mumbai" required=""><p class="field-error" id="err-city">Please enter your city.</p></div>
+            <div class="input-group"><label for="chk-state">State</label>
+              <select id="chk-state"><option value="">Select State</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Gujarat</option><option>Rajasthan</option><option>West Bengal</option><option>Uttar Pradesh</option><option>Kerala</option><option>Andhra Pradesh</option><option>Other</option></select>
+            </div>
+            <div class="input-group"><label for="chk-pin">PIN Code</label><input type="text" id="chk-pin" placeholder="400001" maxlength="6" required=""><p class="field-error" id="err-pin">Enter a valid 6-digit PIN.</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px"><input type="checkbox" id="save-address" style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer"><label for="save-address" style="font-size:.95rem;cursor:pointer">Save address to my profile for faster checkout</label></div>
+          <button type="submit" class="ripple-btn" style="width:100%;padding:18px;font-size:1.2rem">Continue to Payment →</button>
+          <p style="text-align:center;margin-top:20px;font-size:.92rem;color:var(--accent)">🔒 Your information is encrypted and secure.</p>
+        </form>
+      </div>
+    </div>
+    <div id="section-payment" style="display:none">
+      <div class="form-container reveal active">
+        <h2>Payment Method</h2>
+        <p style="margin-bottom:28px;color:var(--accent);font-size:1.1rem">Total payable: <strong id="payment-total" style="color:var(--primary);font-size:1.25rem">₹0</strong></p>
+        <form id="payment-form" novalidate="">
+          <div class="pay-methods">
+            <label class="pay-option selected" id="opt-card"><input type="radio" name="pay" value="card" checked=""> 💳 Credit / Debit Card</label>
+            <label class="pay-option" id="opt-upi"><input type="radio" name="pay" value="upi"> 📱 UPI</label>
+            <label class="pay-option" id="opt-net"><input type="radio" name="pay" value="netbanking"> 🏦 Net Banking</label>
+            <label class="pay-option" id="opt-cod"><input type="radio" name="pay" value="cod"> 🚚 Cash on Delivery</label>
+          </div>
+          <div id="card-section">
+            <div class="card-preview">
+              <span class="card-chip">▣</span>
+              <div class="card-num-display" id="card-num-preview">•••• •••• •••• ••••</div>
+              <div class="card-bottom"><div><div style="font-size:.7rem;opacity:.7;margin-bottom:3px">CARD HOLDER</div><div id="card-name-preview">YOUR NAME</div></div><div style="text-align:right"><div style="font-size:.7rem;opacity:.7;margin-bottom:3px">EXPIRES</div><div id="card-exp-preview">MM/YY</div></div></div>
+            </div>
+            <div class="input-group"><label for="card-number">Card Number</label><input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"><p class="field-error" id="err-card">Enter a valid 16-digit card number.</p></div>
+            <div class="input-group"><label for="card-name">Name on Card</label><input type="text" id="card-name" placeholder="PRIYA SHARMA"><p class="field-error" id="err-cname">Enter the name on your card.</p></div>
+            <div class="form-row">
+              <div class="input-group"><label for="card-exp">Expiry (MM/YY)</label><input type="text" id="card-exp" placeholder="MM/YY" maxlength="5"><p class="field-error" id="err-exp">Enter a valid expiry date.</p></div>
+              <div class="input-group"><label for="card-cvv">CVV</label><input type="password" id="card-cvv" placeholder="•••" maxlength="3"><p class="field-error" id="err-cvv">Enter a valid 3-digit CVV.</p></div>
+            </div>
+          </div>
+          <div id="upi-section" style="display:none"><div class="input-group"><label for="upi-id">UPI ID</label><input type="text" id="upi-id" placeholder="yourname@upi"><p class="field-error" id="err-upi">Enter a valid UPI ID (e.g. name@okaxis).</p></div></div>
+          <div id="net-section" style="display:none"><div class="input-group"><label for="bank-select">Select Your Bank</label><select id="bank-select"><option value="">Choose Bank…</option><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option><option>Punjab National Bank</option><option>Bank of Baroda</option><option>Other</option></select></div></div>
+          <div id="cod-section" style="display:none"><div style="padding:20px;background:var(--soft);border-radius:10px;margin-bottom:20px"><p>🚚 Pay in cash when your order is delivered. An additional <strong>₹50</strong> COD handling fee applies.</p></div></div>
+          <button type="submit" class="ripple-btn" id="pay-btn" style="width:100%;padding:18px;font-size:1.2rem">🔒 Secure Checkout</button>
+          <button type="button" id="back-to-address" class="ripple-btn ripple-btn-outline" style="width:100%;padding:14px;font-size:1rem;margin-top:14px">← Back to Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="checkout-sidebar">
+    <div class="order-mini reveal">
+      <h3>Order Summary</h3>
+      <div id="mini-items"></div>
+      <div style="border-top:1px solid var(--soft);padding-top:18px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:1rem"><span style="color:var(--accent)">Subtotal</span><strong id="mini-subtotal">₹0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:1rem"><span style="color:var(--accent)">Shipping</span><strong id="mini-shipping" style="color:var(--success)">Free</strong></div>
+        <div id="mini-discount-row" style="display:none;justify-content:space-between;margin-bottom:10px;font-size:1rem"><span style="color:var(--success)">Discount</span><strong id="mini-discount" style="color:var(--success)">−₹0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--soft);font-size:1.4rem;font-weight:bold;color:var(--primary);font-family:'Playfair Display',serif"><span>Total</span><span id="mini-total">₹0</span></div>
+      </div>
+      <div id="coupon-badge" style="display:none;margin-top:14px;padding:10px 14px;background:rgba(46,204,113,.1);border-radius:8px;border:1px dashed var(--success);font-size:.88rem;color:var(--success);font-weight:700"></div>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+        <p style="font-size:.85rem;color:var(--accent);display:flex;align-items:center;gap:8px"><span>🔒</span> SSL encrypted payment</p>
+        <p style="font-size:.85rem;color:var(--accent);display:flex;align-items:center;gap:8px"><span>🔄</span> 7-day easy returns</p>
+        <p style="font-size:.85rem;color:var(--accent);display:flex;align-items:center;gap:8px"><span>🌿</span> Eco-friendly packaging</p>
+        <p style="font-size:.85rem;color:var(--accent);display:flex;align-items:center;gap:8px"><span>📧</span> Confirmation email on order</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links"><a href="index.html">Home</a><a href="catalog.html">Catalog</a><a href="wishlist.html">Wishlist</a><a href="about.html">About</a></div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   EMAILJS INITIALIZATION
+   Service: service_laesuic | Template: template_e5pt73r
+═══════════════════════════════════════════════════════════ */
+(function initEmailJS() {
+  try {
+    emailjs.init({ publicKey: 'KtaNv1Q2nONdo8hd1' });
+    console.log('[EmailJS] ✅ Initialized');
+  } catch (e) {
+    console.error('[EmailJS] ❌ Init failed:', e);
+  }
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   EMAILJS: SEND WITH TIMEOUT WRAPPER (8s)
+═══════════════════════════════════════════════════════════ */
+function sendOrderConfirmationEmail(params) {
+  console.log('[EmailJS] 📨 Sending email with params:', params);
+  const emailPromise = emailjs.send('service_laesuic', 'template_e5pt73r', params);
+  let timeoutId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error('EMAIL_TIMEOUT')), 8000);
+  });
+  return Promise.race([emailPromise, timeoutPromise])
+    .then(res => { clearTimeout(timeoutId); return res; })
+    .catch(err => { clearTimeout(timeoutId); throw err; });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HELPER: GET ESTIMATED DELIVERY DATE (5–7 business days)
+═══════════════════════════════════════════════════════════ */
+function getEstimatedDelivery() {
+  const d = new Date();
+  let added = 0;
+  while (added < 7) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0 && d.getDay() !== 6) added++;
+  }
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
+/* ── STATE ── */
+let cart          = JSON.parse(localStorage.getItem('shristi_cart'))    || [];
+let wishlist      = JSON.parse(localStorage.getItem('shristi_wishlist'))|| [];
+let user          = JSON.parse(localStorage.getItem('shristi_user'))    || null;
+let appliedCoupon = localStorage.getItem('shristi_coupon')              || null;
+const FB = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=100';
+const COUPONS = { 'EARTH10':{pct:10,label:'10% Off'}, 'SHRISTI15':{pct:15,label:'15% Off'}, 'WELCOME20':{pct:20,label:'20% Off'} };
+
+if (cart.length === 0) { window.location.href = 'cart.html'; }
+
+(function(){
+  const t = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+})();
+document.getElementById('theme-toggle').addEventListener('click', function(){
+  const c = document.documentElement.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', n);
+  localStorage.setItem('shristi_theme', n);
+  this.textContent = n === 'dark' ? '☀️' : '🌙';
+});
+
+function updateCounts(){
+  const cc = document.getElementById('cart-count');
+  const wc = document.getElementById('wishlist-count');
+  if (cc) cc.textContent = cart.reduce((s,i) => s + i.qty, 0);
+  if (wc) wc.textContent = wishlist.length;
+}
+updateCounts();
+
+(function(){
+  const ai = document.getElementById('nav-auth-item');
+  const pi = document.getElementById('nav-profile-item');
+  const av = document.getElementById('header-avatar');
+  if (user) { if(ai)ai.style.display='none'; if(pi)pi.style.display='block'; if(av)av.textContent=user.name.charAt(0).toUpperCase(); }
+})();
+
+function showToast(msg, type='success'){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+document.getElementById('mobile-menu-btn').addEventListener('click', function(){
+  const ul = document.getElementById('nav-links');
+  ul.classList.toggle('show');
+  this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+});
+
+function getCartTotals(){
+  const subtotal = cart.reduce((s,i) => s + (i.price * i.qty), 0);
+  const shipping = subtotal >= 2000 ? 0 : 150;
+  let discount = 0, discountLabel = '';
+  if (appliedCoupon && COUPONS[appliedCoupon]) {
+    discount = Math.round(subtotal * COUPONS[appliedCoupon].pct / 100);
+    discountLabel = COUPONS[appliedCoupon].label;
+  }
+  const finalTotal = subtotal + shipping - discount;
+  return { subtotal, shipping, discount, discountLabel, finalTotal };
+}
+
+function renderSidebar(){
+  const { subtotal, shipping, discount, discountLabel, finalTotal } = getCartTotals();
+  const miniItems = document.getElementById('mini-items');
+  if (miniItems) {
+    miniItems.innerHTML = cart.map(item => `
+      <div class="mini-item">
+        <img src="${item.img}" onerror="this.src='${FB}'" class="mini-img" alt="${item.name}">
+        <div style="flex:1"><p class="mini-name">${item.name}</p><p class="mini-qty">Qty: ${item.qty}</p></div>
+        <span class="mini-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</span>
+      </div>`).join('');
+  }
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('mini-subtotal', '₹' + subtotal.toLocaleString('en-IN'));
+  const ms = document.getElementById('mini-shipping');
+  if (ms) { ms.textContent = shipping === 0 ? 'Free' : '₹' + shipping; ms.style.color = shipping === 0 ? 'var(--success)' : 'var(--text)'; }
+  set('mini-total', '₹' + finalTotal.toLocaleString('en-IN'));
+  const pt = document.getElementById('payment-total');
+  if (pt) pt.textContent = '₹' + finalTotal.toLocaleString('en-IN');
+  const dr = document.getElementById('mini-discount-row');
+  const dv = document.getElementById('mini-discount');
+  if (discount > 0 && dr) { dr.style.display = 'flex'; if (dv) dv.textContent = '−₹' + discount.toLocaleString('en-IN'); }
+  else if (dr) dr.style.display = 'none';
+  const cb = document.getElementById('coupon-badge');
+  if (cb) { if (appliedCoupon) { cb.style.display = 'block'; cb.textContent = '✅ ' + appliedCoupon + ' applied — ' + COUPONS[appliedCoupon].label; } else cb.style.display = 'none'; }
+}
+renderSidebar();
+
+if (user) {
+  const names = (user.name || '').split(' ');
+  const s = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  s('chk-fname', names[0]||''); s('chk-lname', names.slice(1).join(' ')||'');
+  s('chk-email', user.email||''); s('chk-phone', user.phone||'');
+  s('chk-address', user.address||''); s('chk-city', user.city||''); s('chk-pin', user.pin||'');
+}
+
+function showErr(id, errId){ const el=document.getElementById(id);const er=document.getElementById(errId);if(el)el.classList.add('error-field');if(er)er.classList.add('show');return false; }
+function clearErr(id, errId){ const el=document.getElementById(id);const er=document.getElementById(errId);if(el)el.classList.remove('error-field');if(er)er.classList.remove('show'); }
+['chk-fname','chk-lname','chk-email','chk-phone','chk-address','chk-city','chk-pin'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', () => el.classList.remove('error-field'));
+});
+
+function setStep(n){
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('step' + i);
+    s.classList.remove('active', 'completed');
+    const c = s.querySelector('.step-circle');
+    if (i < n) { s.classList.add('completed'); c.textContent = '✓'; }
+    else if (i === n) { s.classList.add('active'); c.textContent = i; }
+    else { c.textContent = i; }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let shippingData = {};
+document.getElementById('address-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  let valid = true;
+  const fname = document.getElementById('chk-fname').value.trim();
+  const lname = document.getElementById('chk-lname').value.trim();
+  const email = document.getElementById('chk-email').value.trim();
+  const phone = document.getElementById('chk-phone').value.trim().replace(/\s+/g,'');
+  const addr  = document.getElementById('chk-address').value.trim();
+  const city  = document.getElementById('chk-city').value.trim();
+  const pin   = document.getElementById('chk-pin').value.trim();
+  if (!fname){ showErr('chk-fname','err-fname'); valid=false; } else clearErr('chk-fname','err-fname');
+  if (!lname){ showErr('chk-lname','err-lname'); valid=false; } else clearErr('chk-lname','err-lname');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr('chk-email','err-email'); valid=false; } else clearErr('chk-email','err-email');
+  if (!/^(?:\+91|91)?[6789]\d{9}$/.test(phone)){ showErr('chk-phone','err-phone'); valid=false; } else clearErr('chk-phone','err-phone');
+  if (!addr){ showErr('chk-address','err-address'); valid=false; } else clearErr('chk-address','err-address');
+  if (!city){ showErr('chk-city','err-city'); valid=false; } else clearErr('chk-city','err-city');
+  if (!/^\d{6}$/.test(pin)){ showErr('chk-pin','err-pin'); valid=false; } else clearErr('chk-pin','err-pin');
+  if (!valid){ showToast('Please fix the highlighted fields.', 'error'); return; }
+  shippingData = { fname, lname, email, phone, addr, city, pin,
+    addr2: document.getElementById('chk-address2').value.trim(),
+    state: document.getElementById('chk-state').value };
+  localStorage.setItem('shristi_shipping', JSON.stringify(shippingData));
+  if (document.getElementById('save-address').checked && user) {
+    user.name = fname + ' ' + lname; user.phone = phone; user.address = addr; user.city = city; user.pin = pin;
+    localStorage.setItem('shristi_user', JSON.stringify(user));
+  }
+  document.getElementById('section-address').style.display = 'none';
+  document.getElementById('section-payment').style.display = 'block';
+  setStep(3);
+  renderSidebar();
+});
+
+document.getElementById('back-to-address').addEventListener('click', () => {
+  document.getElementById('section-payment').style.display = 'none';
+  document.getElementById('section-address').style.display = 'block';
+  setStep(2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.querySelectorAll('input[name="pay"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    const val = radio.value;
+    document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+    radio.closest('.pay-option').classList.add('selected');
+    document.getElementById('card-section').style.display = val === 'card' ? 'block' : 'none';
+    document.getElementById('upi-section').style.display  = val === 'upi' ? 'block' : 'none';
+    document.getElementById('net-section').style.display  = val === 'netbanking' ? 'block' : 'none';
+    document.getElementById('cod-section').style.display  = val === 'cod' ? 'block' : 'none';
+    ['card-number','card-name','card-exp','card-cvv'].forEach(id => { const el=document.getElementById(id);if(el)el.required=val==='card'; });
+    const upi = document.getElementById('upi-id'); if (upi) upi.required = val === 'upi';
+  });
+});
+
+document.getElementById('card-number').addEventListener('input', function(){
+  let v = this.value.replace(/\D/g,'').substring(0,16);
+  this.value = v.match(/.{1,4}/g)?.join(' ') || v;
+  document.getElementById('card-num-preview').textContent = v.padEnd(16,'•').match(/.{1,4}/g).join(' ');
+});
+document.getElementById('card-name').addEventListener('input', function(){
+  document.getElementById('card-name-preview').textContent = this.value.toUpperCase() || 'YOUR NAME';
+});
+document.getElementById('card-exp').addEventListener('input', function(){
+  let v = this.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  this.value = v;
+  document.getElementById('card-exp-preview').textContent = this.value || 'MM/YY';
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAYMENT FORM SUBMIT — EMAILJS INTEGRATION (FIXED v3)
+   ───────────────────────────────────────────────────────────────────
+   FIXES APPLIED:
+   ✅ FIX 1: shipping:shippingCost now destructured from getCartTotals()
+   ✅ FIX 2: shippingCost saved separately in newOrder
+   ✅ FIX 3: emailTemplateParams now includes ALL variables used in emailjs.html
+═══════════════════════════════════════════════════════════════════ */
+document.getElementById('payment-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const method = document.querySelector('input[name="pay"]:checked').value;
+  let valid = true;
+  if (method === 'card') {
+    const cn = (document.getElementById('card-number').value||'').replace(/\s/g,'');
+    const na = document.getElementById('card-name').value.trim();
+    const ex = document.getElementById('card-exp').value.trim();
+    const cv = document.getElementById('card-cvv').value.trim();
+    if (cn.length !== 16){ showErr('card-number','err-card');valid=false; }else clearErr('card-number','err-card');
+    if (!na){ showErr('card-name','err-cname');valid=false; }else clearErr('card-name','err-cname');
+    if (!/^\d{2}\/\d{2}$/.test(ex)){ showErr('card-exp','err-exp');valid=false; }else clearErr('card-exp','err-exp');
+    if (cv.length !== 3){ showErr('card-cvv','err-cvv');valid=false; }else clearErr('card-cvv','err-cvv');
+  }
+  if (method === 'upi') {
+    const uid = document.getElementById('upi-id').value.trim();
+    if (!/^[\w.\-_]+@[a-zA-Z]+$/.test(uid)){ showErr('upi-id','err-upi');valid=false; }else clearErr('upi-id','err-upi');
+  }
+  if (!valid){ showToast('Please fix the highlighted fields.', 'error'); return; }
+
+  const btn = document.getElementById('pay-btn');
+  btn.disabled = true;
+  btn.textContent = 'Processing…';
+
+  setTimeout(() => {
+
+    /* ─── FIX 1: Destructure shippingCost from getCartTotals() ─── */
+    const { subtotal, discount, discountLabel, finalTotal, shipping: shippingCost } = getCartTotals();
+
+    const orderId   = Math.floor(100000 + Math.random() * 900000);
+    const orderDate = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+    const trackingNumber = 'TRK' + orderId;
+    const deliveryDate   = getEstimatedDelivery();
+
+    /* ─── FIX 2: Save shippingCost (number) AND shipping (address) separately ─── */
+    const newOrder = {
+      id:           orderId,
+      items:        [...cart],
+      subtotal,
+      discount,
+      discountLabel,
+      finalTotal,
+      shippingCost,       // ✅ FIXED: numeric cost (0 or 150) — used by success.html
+      date:         orderDate,
+      status:       'Processing',
+      shipping:     shippingData,   // address object — kept for backward compat
+      paymentMethod: method
+    };
+
+    let history = JSON.parse(localStorage.getItem('shristi_orders')) || [];
+    history.unshift(newOrder);
+    localStorage.setItem('shristi_orders', JSON.stringify(history));
+    localStorage.setItem('shristi_last_order', JSON.stringify(newOrder));
+    localStorage.setItem('shristi_cart', JSON.stringify([]));
+    localStorage.removeItem('shristi_coupon');
+    console.log('[Order] ✅ Order saved. ID: SHR-' + orderId + ' | ShippingCost: ₹' + shippingCost);
+
+    const fullName = (shippingData.fname + ' ' + shippingData.lname).trim();
+    const addressParts = [shippingData.addr, shippingData.addr2 || null,
+      shippingData.city + (shippingData.state ? ', ' + shippingData.state : '') + ' - ' + shippingData.pin
+    ].filter(Boolean);
+    const fullAddress = addressParts.join(', ');
+
+    const payLabels = { card:'Credit / Debit Card', upi:'UPI', netbanking:'Net Banking', cod:'Cash on Delivery' };
+
+    /* ─── FIX 3: Complete emailTemplateParams matching ALL variables in emailjs.html template ─── */
+    const emailTemplateParams = {
+      /* ── Customer ── */
+      customer_name:      fullName,
+      customer_email:     shippingData.email,
+      customer_phone:     shippingData.phone || '',
+
+      /* ── Order ── */
+      order_id:           'SHR-' + orderId,
+      order_date:         orderDate,
+      order_total:        '₹' + finalTotal.toLocaleString('en-IN'),
+      tracking_number:    trackingNumber,
+      delivery_date:      deliveryDate,
+      payment_method:     payLabels[method] || method,
+      delivery_address:   fullAddress,
+
+      /* ── Amount Breakdown ── */
+      subtotal:           '₹' + subtotal.toLocaleString('en-IN'),
+      discount:           discount > 0 ? '₹' + discount.toLocaleString('en-IN') : '₹0',
+      shipping:           shippingCost === 0 ? 'Free' : '₹' + shippingCost.toLocaleString('en-IN'),
+      tax:                '₹0',
+      total_amount:       '₹' + finalTotal.toLocaleString('en-IN'),
+
+      /* ── Product 1 (first cart item) ── */
+      product_name_1:     cart[0] ? cart[0].name : '',
+      product_category_1: cart[0] ? (cart[0].cat || 'Pottery') : '',
+      product_qty_1:      cart[0] ? String(cart[0].qty) : '',
+      product_price_1:    cart[0] ? cart[0].price.toLocaleString('en-IN') : '',
+      product_subtotal_1: cart[0] ? (cart[0].price * cart[0].qty).toLocaleString('en-IN') : '',
+
+      /* ── Product 2 (second item or empty) ── */
+      product_name_2:     cart[1] ? cart[1].name : '',
+      product_category_2: cart[1] ? (cart[1].cat || 'Pottery') : '',
+      product_qty_2:      cart[1] ? String(cart[1].qty) : '',
+      product_price_2:    cart[1] ? cart[1].price.toLocaleString('en-IN') : '',
+      product_subtotal_2: cart[1] ? (cart[1].price * cart[1].qty).toLocaleString('en-IN') : '',
+
+      /* ── Links & Meta ── */
+      track_order_link:   'order-details.html',
+      view_order_link:    'profile.html',
+      website_link:       window.location.origin || 'https://shristi.com',
+      year:               String(new Date().getFullYear())
+    };
+
+    console.log('[EmailJS] 📦 Order ID: SHR-' + orderId);
+    console.log('[EmailJS] 👤 Customer:', fullName, '<' + shippingData.email + '>');
+    console.log('[EmailJS] 💰 Total: ₹' + finalTotal.toLocaleString('en-IN'));
+    console.log('[EmailJS] 🚚 Shipping cost: ₹' + shippingCost + ' | Delivery:', deliveryDate);
+    console.log('[EmailJS] 📋 All template params:', emailTemplateParams);
+
+    sendOrderConfirmationEmail(emailTemplateParams)
+      .then(response => {
+        console.log('[EmailJS] ✅ Email sent! Status:', response.status, response.text);
+        localStorage.setItem('shristi_email_status', JSON.stringify({
+          sent: true, email: shippingData.email, orderId: 'SHR-' + orderId, timestamp: new Date().toISOString()
+        }));
+      })
+      .catch(error => {
+        const reason = error.message === 'EMAIL_TIMEOUT' ? 'timeout' : (error.text || error.message || 'Unknown');
+        console.warn('[EmailJS] ❌ Email failed. Reason:', reason, '| Order still placed.');
+        localStorage.setItem('shristi_email_status', JSON.stringify({
+          sent: false, email: shippingData.email, reason: reason, orderId: 'SHR-' + orderId
+        }));
+      })
+      .finally(() => {
+        console.log('[EmailJS] ➡️ Redirecting to success.html...');
+        window.location.href = 'success.html';
+      });
+
+  }, 1600);
+});
+
+const progBar = document.getElementById('scroll-progress');
+function triggerReveals(){ document.querySelectorAll('.reveal').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('active'); }); }
+window.addEventListener('scroll', () => { const dh=document.documentElement.scrollHeight-window.innerHeight; if(progBar)progBar.style.width=(window.scrollY/dh*100)+'%'; triggerReveals(); }, { passive:true });
+setTimeout(triggerReveals, 120);
+
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.addEventListener('mousemove', e => { dot.style.left=ring.style.left=e.clientX+'px'; dot.style.top=ring.style.top=e.clientY+'px'; });
+  document.addEventListener('mouseover', e => { ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea')); });
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.ripple-btn');
+  if (!btn || btn.disabled) return;
+  const sp = document.createElement('span');
+  const d = Math.max(btn.clientWidth, btn.clientHeight);
+  const r = btn.getBoundingClientRect();
+  sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  sp.classList.add('ripple-effect');
+  btn.appendChild(sp);
+  setTimeout(() => sp.remove(), 600);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body></html>

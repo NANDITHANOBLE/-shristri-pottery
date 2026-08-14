@@ -1,0 +1,551 @@
+<html data-type="html" data-identifier="b5fe4f42-075a-4ab3-875d-b2febed976d0" data-title="Shristi – order-details.html" data-version="1" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;
+  --accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;
+  --shadow:0 12px 40px rgba(74,59,50,.08);
+  --header-bg:rgba(253,251,247,.9);
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --error:#e74c3c;--success:#2ecc71;
+}
+[data-theme="dark"]{
+  --bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;
+  --accent:#9fa889;--soft:#38322e;--card-bg:#24211f;
+  --shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+
+/* CURSOR */
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+
+/* TOAST */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap}
+.toast.show{bottom:40px}
+.toast.success{background:var(--success);color:#fff}
+.toast.error{background:var(--error);color:#fff}
+
+/* EMAIL POPUP — exact original */
+.email-popup{position:fixed;top:90px;right:-400px;width:320px;background:var(--card-bg);border-left:4px solid var(--primary);border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.2);z-index:2001;padding:20px;transition:right .6s cubic-bezier(.25,.8,.25,1)}
+.email-popup.show{right:20px}
+.email-popup-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;border-bottom:1px solid var(--soft);padding-bottom:10px;font-weight:bold;font-family:'Playfair Display',serif;font-size:1.1rem}
+.email-popup-body{font-size:.9rem;color:var(--text);line-height:1.6}
+.email-popup-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--accent)}
+
+/* BUTTONS */
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+
+/* ORDER TRACKING CONTAINER — exact original */
+.order-tracking-container{max-width:1000px;margin:60px auto;padding:0 5%}
+
+/* TRACKER HEADER — exact original */
+.tracker-header{background:var(--card-bg);border:1px solid var(--soft);border-radius:16px;padding:40px;text-align:center;box-shadow:var(--shadow);margin-bottom:40px;position:relative;overflow:hidden}
+.tracker-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(192,126,91,.05);border-radius:50%;pointer-events:none}
+.order-id-pill{background:rgba(192,126,91,.15);color:var(--primary);padding:6px 18px;border-radius:20px;font-size:.82rem;font-weight:700;letter-spacing:1px;margin-bottom:20px;display:inline-block}
+
+/* TIMELINE — exact original */
+.timeline{display:flex;justify-content:space-between;position:relative;margin:50px 0 20px;padding:0 20px}
+.timeline::before{content:'';position:absolute;top:22px;left:40px;right:40px;height:4px;background:var(--soft);z-index:1;border-radius:2px}
+.timeline-progress{position:absolute;top:22px;left:40px;height:4px;background:var(--primary);z-index:2;border-radius:2px;transition:width 1.2s ease-in-out}
+.timeline-step{position:relative;z-index:3;text-align:center;width:100px}
+.timeline-icon{width:44px;height:44px;background:var(--card-bg);border:4px solid var(--soft);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:1.2rem;transition:all .5s ease;box-shadow:0 0 0 0 rgba(192,126,91,0)}
+.timeline-step.done .timeline-icon{border-color:var(--primary);background:var(--primary);color:#fff}
+.timeline-step.active .timeline-icon{border-color:var(--primary);background:var(--primary);color:#fff;animation:pulseTracker 2s infinite}
+.timeline-step p{font-size:.82rem;font-weight:600;color:var(--accent);margin:0;line-height:1.4}
+.timeline-step.done p,.timeline-step.active p{color:var(--primary)}
+@keyframes pulseTracker{0%{box-shadow:0 0 0 0 rgba(192,126,91,.4)}70%{box-shadow:0 0 0 15px rgba(192,126,91,0)}100%{box-shadow:0 0 0 0 rgba(192,126,91,0)}}
+
+/* ORDER ITEMS GRID — exact original */
+.order-items-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-bottom:40px}
+.order-item-card{display:flex;align-items:center;gap:20px;padding:22px;background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;box-shadow:var(--shadow);transition:transform .4s ease,box-shadow .4s ease,border-color .3s}
+.order-item-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(192,126,91,.15);border-color:var(--primary)}
+.order-item-card img{width:80px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+
+/* PAYMENT SUMMARY CARD */
+.payment-summary{background:var(--card-bg);padding:35px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--soft);height:fit-content}
+.pay-row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:1.05rem}
+.pay-row:last-child{margin-bottom:0}
+
+/* SHIPPING ADDRESS CARD */
+.addr-card{background:var(--card-bg);padding:28px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--soft);margin-bottom:30px}
+
+/* STATUS UPDATE LOG */
+.update-log{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;padding:28px;box-shadow:var(--shadow);margin-top:30px}
+.log-item{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--soft);position:relative}
+.log-item:last-child{border-bottom:none}
+.log-dot{width:14px;height:14px;border-radius:50%;background:var(--soft);flex-shrink:0;margin-top:5px;border:3px solid var(--card-bg);box-shadow:0 0 0 2px var(--soft)}
+.log-dot.done{background:var(--primary);box-shadow:0 0 0 2px rgba(192,126,91,.3)}
+.log-dot.active{background:var(--primary);animation:pulseTracker 2s infinite}
+.log-time{font-size:.82rem;color:var(--accent);white-space:nowrap;padding-top:2px}
+.log-text{font-size:.95rem;font-weight:600}
+.log-sub{font-size:.82rem;color:var(--accent);margin-top:2px}
+
+/* EMPTY STATE */
+.empty-order{text-align:center;padding:80px 20px;background:var(--card-bg);border-radius:16px;border:1px solid var(--soft);box-shadow:var(--shadow)}
+
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;margin-top:80px}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .timeline::before{left:20px;right:20px}
+  .timeline-progress{left:20px}
+  .timeline-step{width:70px}
+  .timeline-icon{width:36px;height:36px;font-size:1rem}
+  .timeline-step p{font-size:.72rem}
+  .two-col-layout{flex-direction:column}
+}
+</style>
+
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+
+<!-- EMAIL POPUP -->
+<div id="email-popup" class="email-popup">
+  <button class="email-popup-close" id="close-email-popup">×</button>
+  <div class="email-popup-header"><span>📧</span><span id="email-popup-title">Shipping Update</span></div>
+  <div class="email-popup-body" id="email-popup-body"></div>
+</div>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ ORDER TRACKING ══════════════════════════ -->
+<div class="order-tracking-container reveal" id="tracker-wrap"></div>
+
+<!-- FOOTER -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  var cart     = JSON.parse(localStorage.getItem('shristi_cart'))     || [];
+  var wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  var user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+  var orders   = JSON.parse(localStorage.getItem('shristi_orders'))   || [];
+  var FB = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=100';
+
+  /* ── THEME ─────────────────────────────────────────────────────── */
+  var savedTheme = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', function () {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  /* ── COUNTS ────────────────────────────────────────────────────── */
+  function updateCounts() {
+    var cc = document.getElementById('cart-count');
+    var wc = document.getElementById('wishlist-count');
+    if (cc) cc.textContent = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (wc) wc.textContent = wishlist.length;
+  }
+  updateCounts();
+
+  /* ── AUTH UI ───────────────────────────────────────────────────── */
+  var ai = document.getElementById('nav-auth-item');
+  var pi = document.getElementById('nav-profile-item');
+  var av = document.getElementById('header-avatar');
+  if (user) {
+    if (ai) ai.style.display = 'none';
+    if (pi) pi.style.display = 'block';
+    if (av) av.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  /* ── TOAST ─────────────────────────────────────────────────────── */
+  function showToast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || 'success');
+    setTimeout(function () { t.classList.remove('show'); }, 3500);
+  }
+
+  /* ── EMAIL POPUP — exact original ──────────────────────────────── */
+  function simulateEmail(title, body) {
+    document.getElementById('email-popup-title').textContent = title;
+    document.getElementById('email-popup-body').innerHTML = body;
+    var p = document.getElementById('email-popup');
+    p.classList.add('show');
+    try {
+      var ctx  = new (window.AudioContext || window.webkitAudioContext)();
+      var osc  = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.07, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+      osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.5);
+    } catch (e) {}
+    setTimeout(function () {
+      var p = document.getElementById('email-popup');
+      if (p && !p.matches(':hover')) p.classList.remove('show');
+    }, 9000);
+  }
+  document.getElementById('close-email-popup').addEventListener('click', function () {
+    document.getElementById('email-popup').classList.remove('show');
+  });
+  document.getElementById('email-popup').addEventListener('mouseleave', function () {
+    var p = this; setTimeout(function () { p.classList.remove('show'); }, 3000);
+  });
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    var ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  /* ── GET ORDER FROM URL ────────────────────────────────────────── */
+  var params   = new URLSearchParams(window.location.search);
+  var targetId = params.get('id');
+  var order    = null;
+
+  if (targetId) {
+    for (var i = 0; i < orders.length; i++) {
+      if (String(orders[i].id) === String(targetId)) { order = orders[i]; break; }
+    }
+  }
+  if (!order && orders.length > 0) { order = orders[0]; } // latest fallback
+
+  /* ── RENDER TRACKER ────────────────────────────────────────────── */
+  var wrap = document.getElementById('tracker-wrap');
+
+  if (!order) {
+    wrap.innerHTML =
+      '<div class="empty-order">' +
+        '<div style="font-size:4rem;margin-bottom:20px;opacity:.4">📦</div>' +
+        '<h3 style="font-size:1.8rem;margin-bottom:15px">No order found</h3>' +
+        '<p style="color:var(--accent);margin-bottom:30px">We couldn\'t find this order. It may not exist or hasn\'t been placed yet.</p>' +
+        '<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">' +
+          '<a href="catalog.html" class="ripple-btn">Shop Collection</a>' +
+          '<a href="profile.html" class="ripple-btn ripple-btn-outline">My Orders</a>' +
+        '</div>' +
+      '</div>';
+    triggerReveals();
+    return;
+  }
+
+  /* ── TIMELINE STEPS — exact original 4 steps ───────────────────── */
+  var steps = [
+    { icon: '✓',  label: 'Order<br>Confirmed' },
+    { icon: '🤲', label: 'Artisan<br>Preparation' },
+    { icon: '🔥', label: 'Kiln<br>Firing' },
+    { icon: '🚚', label: 'Out for<br>Delivery' }
+  ];
+  var currentStep = 1; // start at step 1 (0-indexed), animate to step 2
+
+  var timelineStepsHtml = steps.map(function (s, i) {
+    var cls = i === 0 ? 'done' : '';
+    return (
+      '<div class="timeline-step ' + cls + '" id="ts-' + i + '">' +
+        '<div class="timeline-icon">' + s.icon + '</div>' +
+        '<p>' + s.label + '</p>' +
+      '</div>'
+    );
+  }).join('');
+
+  /* ── ITEMS HTML ─────────────────────────────────────────────────── */
+  var itemsHtml = '';
+  if (order.items && order.items.length) {
+    itemsHtml = order.items.map(function (item) {
+      return (
+        '<div class="order-item-card">' +
+          '<img src="' + item.img + '" onerror="this.src=\'' + FB + '\'" alt="' + item.name + '">' +
+          '<div style="flex:1;min-width:0">' +
+            '<h4 style="font-size:1.1rem;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + item.name + '</h4>' +
+            '<p style="font-size:.88rem;color:var(--accent);margin-bottom:4px">Qty: ' + item.qty + ' &times; ₹' + item.price.toLocaleString('en-IN') + '</p>' +
+            '<span style="font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600">' + item.cat + '</span>' +
+          '</div>' +
+          '<div style="font-weight:bold;font-size:1.15rem;color:var(--primary);white-space:nowrap;font-family:\'Playfair Display\',serif">₹' + (item.price * item.qty).toLocaleString('en-IN') + '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  /* ── PAYMENT SUMMARY ────────────────────────────────────────────── */
+  var discountRow = '';
+  if (order.discount && order.discount > 0) {
+    discountRow =
+      '<div class="pay-row" style="color:var(--success)">' +
+        '<span>Discount (' + (order.discountLabel || '') + ')</span>' +
+        '<strong>−₹' + order.discount.toLocaleString('en-IN') + '</strong>' +
+      '</div>';
+  }
+  var shippingRow =
+    '<div class="pay-row">' +
+      '<span style="color:var(--accent)">Shipping</span>' +
+      '<strong style="color:' + (order.shipping === 0 ? 'var(--success)' : 'var(--text)') + '">' +
+        (order.shipping === 0 ? 'Free' : '₹' + (order.shipping || 0).toLocaleString('en-IN')) +
+      '</strong>' +
+    '</div>';
+
+  /* ── SHIPPING ADDRESS ───────────────────────────────────────────── */
+  var addrHtml = '';
+  if (order.shippingAddr) {
+    var sa = order.shippingAddr;
+    addrHtml =
+      '<div class="addr-card">' +
+        '<h3 style="font-size:1.3rem;margin-bottom:16px;font-family:\'Playfair Display\',serif;padding-bottom:12px;border-bottom:1px solid var(--soft)">📍 Shipping Address</h3>' +
+        '<p style="font-weight:700;margin-bottom:4px">' + (sa.fname || '') + ' ' + (sa.lname || sa.name || '') + '</p>' +
+        '<p style="color:var(--accent);font-size:.95rem;line-height:1.8">' +
+          (sa.addr || '') + (sa.addr ? ', ' : '') +
+          (sa.city || '') + (sa.pin ? ' - ' + sa.pin : '') +
+        '</p>' +
+        '<p style="color:var(--accent);font-size:.92rem;margin-top:6px">📞 ' + (sa.phone || '—') + '</p>' +
+        '<p style="color:var(--accent);font-size:.92rem">✉️ ' + (sa.email || '—') + '</p>' +
+      '</div>';
+  }
+
+  /* ── STATUS UPDATE LOG ──────────────────────────────────────────── */
+  var logItems = [
+    { done: true,  active: false, time: order.date + ', 10:30 AM', text: 'Order Confirmed',       sub: 'Your order has been successfully placed.' },
+    { done: false, active: true,  time: order.date + ', 11:00 AM', text: 'Artisan Preparation',   sub: 'Our artisans have begun preparing your pottery.' },
+    { done: false, active: false, time: 'Estimated: 2 days',       text: 'Kiln Firing',           sub: 'Your piece will be fired at high temperature.' },
+    { done: false, active: false, time: 'Estimated: 5–7 days',     text: 'Out for Delivery',      sub: 'Your pottery is on its way to you!' }
+  ];
+  var logHtml = logItems.map(function (item) {
+    return (
+      '<div class="log-item">' +
+        '<div class="log-dot ' + (item.active ? 'active' : item.done ? 'done' : '') + '"></div>' +
+        '<div style="flex:1">' +
+          '<p class="log-text" style="' + (item.done || item.active ? 'color:var(--text)' : 'color:var(--accent)') + '">' + item.text + '</p>' +
+          '<p class="log-sub">' + item.sub + '</p>' +
+        '</div>' +
+        '<span class="log-time">' + item.time + '</span>' +
+      '</div>'
+    );
+  }).join('');
+
+  /* ── FULL RENDER ────────────────────────────────────────────────── */
+  wrap.innerHTML =
+    /* TRACKER HEADER */
+    '<div class="tracker-header reveal">' +
+      '<span class="order-id-pill">ORDER #SHR-' + order.id + '</span>' +
+      '<h2 style="font-size:3rem;margin-bottom:10px">Track Your Art</h2>' +
+      '<p style="color:var(--accent);font-size:1.05rem;margin-bottom:0">Placed on ' + (order.date || '—') + '</p>' +
+
+      /* TIMELINE */
+      '<div class="timeline" id="timeline">' +
+        '<div class="timeline-progress" id="tl-progress" style="width:0%"></div>' +
+        timelineStepsHtml +
+      '</div>' +
+
+      /* STATUS LABEL */
+      '<div style="margin-top:10px">' +
+        '<span style="background:rgba(192,126,91,.15);color:var(--primary);padding:7px 20px;border-radius:20px;font-size:.88rem;font-weight:700" id="status-label">Processing</span>' +
+      '</div>' +
+    '</div>' +
+
+    /* BODY: ITEMS + SUMMARY */
+    '<div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start" class="two-col-layout">' +
+
+      /* LEFT */
+      '<div style="flex:2;min-width:280px">' +
+        '<h3 style="font-size:1.5rem;margin-bottom:20px;font-family:\'Playfair Display\',serif">Items in Order (' + (order.items ? order.items.length : 0) + ')</h3>' +
+        '<div class="order-items-grid">' + itemsHtml + '</div>' +
+        addrHtml +
+
+        /* UPDATE LOG */
+        '<div class="update-log reveal">' +
+          '<h3 style="font-size:1.4rem;margin-bottom:6px;font-family:\'Playfair Display\',serif">📋 Status Updates</h3>' +
+          '<p style="font-size:.85rem;color:var(--accent);margin-bottom:20px">Real-time journey of your pottery</p>' +
+          logHtml +
+        '</div>' +
+      '</div>' +
+
+      /* RIGHT */
+      '<div style="flex:1;min-width:280px">' +
+        '<div class="payment-summary reveal">' +
+          '<h3 style="font-size:1.4rem;margin-bottom:22px;font-family:\'Playfair Display\',serif;padding-bottom:14px;border-bottom:1px solid var(--soft)">💳 Payment Summary</h3>' +
+          '<div class="pay-row"><span style="color:var(--accent)">Subtotal</span><strong>₹' + (order.subtotal || 0).toLocaleString('en-IN') + '</strong></div>' +
+          discountRow +
+          shippingRow +
+          '<div class="pay-row" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--soft);font-size:1.4rem;font-weight:bold;color:var(--primary);font-family:\'Playfair Display\',serif">' +
+            '<span>Total Paid</span><span>₹' + (order.finalTotal || 0).toLocaleString('en-IN') + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        /* ACTIONS */
+        '<div style="margin-top:24px;display:flex;flex-direction:column;gap:12px">' +
+          '<a href="catalog.html" class="ripple-btn" style="text-align:center;padding:14px">🛍️ Continue Shopping</a>' +
+          '<a href="profile.html" class="ripple-btn ripple-btn-outline" style="text-align:center;padding:14px">← Back to Orders</a>' +
+        '</div>' +
+
+        /* NEED HELP */
+        '<div style="margin-top:24px;padding:22px;background:var(--soft);border-radius:12px;text-align:center">' +
+          '<p style="font-weight:700;margin-bottom:8px;font-family:\'Playfair Display\',serif">Need Help?</p>' +
+          '<p style="font-size:.88rem;color:var(--accent);margin-bottom:14px;line-height:1.6">Questions about your order? Our team is here for you.</p>' +
+          '<a href="contact.html" class="ripple-btn" style="padding:11px 24px;font-size:.9rem">Contact Studio</a>' +
+        '</div>' +
+      '</div>' +
+
+    '</div>';
+
+  /* ── ANIMATE TIMELINE (exact original behaviour) ────────────────── */
+  setTimeout(function () {
+    var prog   = document.getElementById('tl-progress');
+    var ts1    = document.getElementById('ts-1');
+    var statusLabel = document.getElementById('status-label');
+
+    /* Animate to step 2 (Artisan Preparation) */
+    if (prog) prog.style.width = '33%';
+
+    if (ts1) {
+      ts1.classList.add('active');
+      if (statusLabel) statusLabel.textContent = '🤲 Artisan Preparation';
+    }
+
+    /* Simulate shipping update email — exact original */
+    simulateEmail('Shipping Update 🚚',
+      '<h3 style="color:var(--primary);margin-bottom:6px">Artisans have begun! 🤲</h3>' +
+      '<p>Order <strong>#SHR-' + order.id + '</strong> is now in Artisan Preparation.</p>' +
+      '<p style="margin-top:8px">You will be notified when it enters the Kiln stage.</p>'
+    );
+  }, 1800);
+
+  /* ── SCROLL PROGRESS & REVEAL ──────────────────────────────────── */
+  var progBar = document.getElementById('scroll-progress');
+  function triggerReveals() {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && dh > 0) progBar.style.width = (window.scrollY / dh * 100) + '%';
+    triggerReveals();
+  }, { passive: true });
+  setTimeout(triggerReveals, 120);
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  var dot  = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      dot.style.left  = ring.style.left  = e.clientX + 'px';
+      dot.style.top   = ring.style.top   = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', function (e) {
+      ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea'));
+    });
+  }
+
+  /* ── RIPPLE ────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ripple-btn');
+    if (!btn || btn.disabled) return;
+    var sp = document.createElement('span');
+    var d  = Math.max(btn.clientWidth, btn.clientHeight);
+    var r  = btn.getBoundingClientRect();
+    sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    sp.classList.add('ripple-effect');
+    btn.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 600);
+  });
+
+  /* ── YEAR ──────────────────────────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+}); // end DOMContentLoaded
+</script>
+
+</body></html>
