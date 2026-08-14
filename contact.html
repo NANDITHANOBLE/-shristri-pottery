@@ -1,0 +1,625 @@
+<html data-type="html" data-identifier="f3c8e2b1-4d7a-4f9e-a2b8-6e1234567890" data-title="Shristi – contact.html" data-version="1" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;
+  --accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;
+  --shadow:0 12px 40px rgba(74,59,50,.08);
+  --header-bg:rgba(253,251,247,.9);
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --error:#e74c3c;--success:#2ecc71;
+}
+[data-theme="dark"]{
+  --bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;
+  --accent:#9fa889;--soft:#38322e;--card-bg:#24211f;
+  --shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+
+/* CURSOR */
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+
+/* TOAST */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap}
+.toast.show{bottom:40px}
+.toast.error{background:var(--error);color:#fff}
+.toast.success{background:var(--success);color:#fff}
+
+/* BUTTONS */
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover:not(:disabled){background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn:disabled{background:var(--soft);color:var(--accent);cursor:not-allowed;box-shadow:none;transform:none}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .9s cubic-bezier(.25,.8,.25,1)}
+.reveal-left.active{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .9s cubic-bezier(.25,.8,.25,1)}
+.reveal-right.active{opacity:1;transform:translateX(0)}
+
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+
+/* CONTACT HERO */
+.contact-hero{background:var(--soft);padding:70px 5%;text-align:center;border-bottom:1px solid rgba(0,0,0,.05)}
+.contact-hero h2{font-size:4rem;margin-bottom:16px}
+.contact-hero p{font-size:1.15rem;color:var(--accent);max-width:600px;margin:0 auto;line-height:1.8}
+
+/* ABOUT GRID — exact original */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:80px 5%;align-items:start}
+
+/* FORM CONTAINER — exact original style */
+.form-container{margin:0;width:100%;max-width:100%;box-shadow:none;background:transparent;padding:0;border:none}
+.form-container h2{text-align:left;margin-bottom:10px;font-size:3.5rem;color:var(--text)}
+.form-container .sub{text-align:left;margin-bottom:40px;color:var(--accent);font-size:1.1rem;display:block;line-height:1.7}
+
+/* INPUT GROUP — exact original */
+.input-group{margin-bottom:24px;text-align:left;position:relative}
+.input-group label{display:block;margin-bottom:8px;font-size:.95rem;font-weight:600;color:var(--text)}
+.input-group input,.input-group textarea,.input-group select{width:100%;padding:14px;border:2px solid var(--soft);border-radius:8px;font-family:'Lora',serif;font-size:1rem;background:var(--bg);color:var(--text);transition:all .3s ease;resize:vertical}
+.input-group input:focus,.input-group textarea:focus,.input-group select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 5px rgba(192,126,91,.1),0 0 10px rgba(192,126,91,.2);transform:translateY(-2px)}
+.input-group input.invalid,.input-group textarea.invalid{border-color:var(--error)!important;animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.err-msg{font-size:.8rem;color:var(--error);margin-top:5px;display:none;font-weight:600}
+.err-msg.visible{display:block}
+
+/* TWO-COL ROW */
+.two-col{display:flex;gap:20px}
+.two-col .input-group{flex:1}
+
+/* CHAR COUNTER */
+.char-counter{font-size:.78rem;color:var(--accent);text-align:right;margin-top:5px}
+.char-counter.warn{color:var(--error)}
+
+/* CONTACT INFO CARD — exact original */
+.contact-info-card{padding:50px;background:var(--card-bg);border-radius:16px;border:1px solid var(--soft);box-shadow:var(--shadow)}
+.contact-info-card h3{font-size:2.2rem;margin-bottom:30px;font-family:'Playfair Display',serif}
+.contact-info-item{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;font-size:1.1rem;line-height:1.7}
+.contact-info-icon{font-size:1.8rem;line-height:1;flex-shrink:0;margin-top:2px}
+.hours-grid{margin-top:28px;padding-top:24px;border-top:1px solid var(--soft)}
+.hours-grid h4{font-size:1.3rem;margin-bottom:14px;font-family:'Playfair Display',serif}
+.hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:.95rem}
+.hours-row:last-child{border-bottom:none}
+.hours-closed{color:var(--error);font-weight:600}
+
+/* MAP PLACEHOLDER */
+.map-placeholder{height:200px;border-radius:12px;overflow:hidden;margin-top:28px;background:var(--soft);border:1px solid var(--soft);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.map-placeholder img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.5}
+.map-overlay-text{position:relative;z-index:1;text-align:center}
+.map-overlay-text p{font-size:.9rem;color:var(--text);font-weight:700;background:rgba(253,251,247,.9);padding:8px 18px;border-radius:20px;backdrop-filter:blur(6px)}
+
+/* SOCIAL LINKS */
+.social-links{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.social-link{display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;font-size:.88rem;font-weight:600;transition:var(--transition)}
+.social-link:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+
+/* FAQ SECTION */
+.faq-section{padding:80px 5%;background:var(--soft)}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:50px}
+.faq-item{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:var(--transition)}
+.faq-item:hover{border-color:var(--primary)}
+.faq-q{width:100%;padding:22px 24px;background:none;border:none;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text);text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:15px;transition:.3s}
+.faq-q:hover{color:var(--primary)}
+.faq-chevron{font-size:1.1rem;transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 24px;font-size:.95rem;color:var(--accent);line-height:1.8}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 22px}
+
+/* SUCCESS STATE */
+.form-success{display:none;text-align:center;padding:50px 20px;animation:fadeInUp .5s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.success-check{font-size:4rem;margin-bottom:16px;display:inline-block;animation:successBounce .6s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes successBounce{0%{transform:scale(0)}100%{transform:scale(1)}}
+
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;margin-top:0}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .about-grid{grid-template-columns:1fr;gap:40px;padding:50px 5%}
+  .form-container h2{font-size:2.5rem}
+  .contact-hero h2{font-size:2.8rem}
+  .two-col{flex-direction:column;gap:0}
+  .contact-info-card{padding:30px 22px}
+}
+@media(max-width:600px){
+  .contact-hero h2{font-size:2.2rem}
+  .form-container h2{font-size:2.2rem}
+}
+</style>
+
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ CONTACT HERO ══════════════════════════ -->
+<div class="contact-hero">
+  <div class="reveal">
+    <span style="display:inline-block;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:700">✦ We'd love to hear from you</span>
+    <h2>Get in Touch</h2>
+    <p>Whether you have a question about a piece, want to visit our studio, or simply want to say hello — our door is always open.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════ CONTACT GRID — exact original about-grid ══════════════════════════ -->
+<div class="about-grid">
+
+  <!-- LEFT: CONTACT FORM — exact original form-container style -->
+  <div class="form-container reveal-left">
+    <h2>Say Hello</h2>
+    <span class="sub">Fill out the form below and we'll get back to you within one business day.</span>
+
+    <!-- FORM SUCCESS STATE -->
+    <div class="form-success" id="form-success">
+      <div class="success-check">✅</div>
+      <h3 style="font-size:2rem;margin-bottom:12px;font-family:'Playfair Display',serif">Message Sent!</h3>
+      <p style="color:var(--accent);margin-bottom:24px;font-size:1.05rem;line-height:1.7">Thank you for reaching out. We'll respond to your message within one business day.</p>
+      <button id="send-another-btn" class="ripple-btn ripple-btn-outline" style="padding:12px 28px">Send Another Message</button>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <form id="contact-form" action="https://formspree.io/f/xpwzrvob" method="POST" novalidate="">
+      <div class="two-col">
+        <div class="input-group">
+          <label for="c-name">Full Name *</label>
+          <input type="text" id="c-name" name="name" placeholder="Priya Sharma" autocomplete="name">
+          <p class="err-msg" id="err-cname">Please enter your name.</p>
+        </div>
+        <div class="input-group">
+          <label for="c-email">Email Address *</label>
+          <input type="email" id="c-email" name="email" placeholder="you@example.com" autocomplete="email">
+          <p class="err-msg" id="err-cemail">Enter a valid email address.</p>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="c-subject">Subject</label>
+        <select id="c-subject" name="subject">
+          <option value="">Select a topic…</option>
+          <option>Product Enquiry</option>
+          <option>Custom / Bulk Order</option>
+          <option>Visit the Studio</option>
+          <option>Wholesale Partnership</option>
+          <option>Returns &amp; Exchanges</option>
+          <option>Press &amp; Media</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="c-phone">Phone Number <span style="font-weight:400;opacity:.6">(optional)</span></label>
+        <input type="tel" id="c-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+      </div>
+
+      <div class="input-group">
+        <label for="c-message">Message *</label>
+        <textarea id="c-message" name="message" rows="6" placeholder="Tell us how we can help…" maxlength="1000"></textarea>
+        <p class="err-msg" id="err-cmsg">Please write a message (at least 15 characters).</p>
+        <p class="char-counter" id="char-count">0 / 1000</p>
+      </div>
+
+      <!-- HONEYPOT (spam protection) -->
+      <input type="text" name="_gotcha" style="display:none">
+      <input type="hidden" name="_subject" value="New message from Shristi Contact Form">
+
+      <button type="submit" class="ripple-btn" id="contact-submit-btn" style="width:100%;padding:18px;font-size:1.2rem">
+        Send Message →
+      </button>
+
+      <p style="margin-top:16px;font-size:.85rem;color:var(--accent);display:flex;align-items:center;gap:8px">
+        <span>🔒</span> Your details are safe with us. We never share your information.
+      </p>
+    </form>
+  </div>
+
+  <!-- RIGHT: STUDIO INFO — exact original contact info block -->
+  <div class="contact-info-card reveal-right">
+    <h3>Visit Our Studio</h3>
+
+    <div class="contact-info-item">
+      <span class="contact-info-icon">📍</span>
+      <div>
+        <strong style="display:block;margin-bottom:4px">Studio Address</strong>
+        Studio 4, Earthy Lane,<br>Artisan District,<br>Mumbai – 400 001, Maharashtra
+      </div>
+    </div>
+
+    <div class="contact-info-item">
+      <span class="contact-info-icon">✉️</span>
+      <div>
+        <strong style="display:block;margin-bottom:4px">Email</strong>
+        <a href="mailto:hello@shristipottery.in" style="color:var(--primary);font-weight:600">hello@shristipottery.in</a>
+      </div>
+    </div>
+
+    <div class="contact-info-item">
+      <span class="contact-info-icon">📞</span>
+      <div>
+        <strong style="display:block;margin-bottom:4px">Phone</strong>
+        <a href="tel:+912299887766" style="color:var(--primary);font-weight:600">+91 22 9988 7766</a>
+      </div>
+    </div>
+
+    <!-- STUDIO HOURS — exact original -->
+    <div class="hours-grid">
+      <h4>Studio Hours</h4>
+      <div class="hours-row">
+        <span>Monday – Friday</span>
+        <span style="font-weight:600">10:00 AM – 6:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span>Saturday</span>
+        <span style="font-weight:600">11:00 AM – 4:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span>Sunday</span>
+        <span class="hours-closed">Closed for Kiln Firing</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--accent);margin-top:14px;line-height:1.6">
+        🔥 Sunday is when we do our weekly firing — no studio visits but orders are still processed.
+      </p>
+    </div>
+
+    <!-- MAP PLACEHOLDER -->
+    <div class="map-placeholder">
+      <img src="IMAGES/mini/banner-image1 - Copy.jpg" onerror="this.src='https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&amp;fit=crop&amp;q=80&amp;w=600'" alt="Studio Location">
+      <div class="map-overlay-text">
+        <p>📍 Studio 4, Artisan District, Mumbai</p>
+      </div>
+    </div>
+
+    <!-- SOCIAL LINKS -->
+    <div class="social-links">
+      <a href="#" class="social-link">📷 Instagram</a>
+      <a href="#" class="social-link">🐦 Twitter</a>
+      <a href="#" class="social-link">💼 LinkedIn</a>
+      <a href="#" class="social-link">▶️ YouTube</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ FAQ SECTION ══════════════════════════ -->
+<div class="faq-section">
+  <div style="text-align:center" class="reveal">
+    <span style="display:block;font-size:.78rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:700">Common Questions</span>
+    <h2 style="font-size:3rem;margin-bottom:14px">FAQs</h2>
+    <p style="font-size:1.1rem;color:var(--accent);max-width:560px;margin:0 auto">Everything you need to know about Shristi pottery and our process.</p>
+  </div>
+  <div class="faq-grid reveal">
+    <div class="faq-item">
+      <button class="faq-q">Are your pieces dishwasher safe? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">Yes! All Shristi pieces are fired at 1200°C making them fully dishwasher safe. We recommend placing them on the top rack and using a gentle cycle to preserve the glaze over time.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you accept custom orders? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">Absolutely. We love custom and bulk orders for weddings, corporate gifts, restaurants, and home collections. Get in touch via the form above and we'll discuss your vision.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How long does delivery take? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">Standard delivery takes 5–7 business days across India. Orders are dispatched within 2–3 business days. Each piece is individually bubble-wrapped in compostable kraft packaging.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What is your return policy? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">We offer 7-day hassle-free returns for unused items in original packaging. For damaged items, simply send us a photo within 48 hours of delivery and we'll arrange a replacement.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I visit the studio? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">Yes! Our studio in Mumbai's Artisan District is open Monday to Saturday. We love meeting our community. You can also book a pottery workshop — just reach out via the contact form.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Are your glazes food-safe? <span class="faq-chevron">▾</span></button>
+      <div class="faq-a">All our glazes are 100% lead-free and non-toxic, certified food-safe. They are tested to international food safety standards and are completely safe for daily use with food and beverages.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  var cart     = JSON.parse(localStorage.getItem('shristi_cart'))     || [];
+  var wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  var user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+
+  /* ── THEME ─────────────────────────────────────────────────────── */
+  var savedTheme = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', function () {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  /* ── COUNTS ────────────────────────────────────────────────────── */
+  function updateCounts() {
+    var cc = document.getElementById('cart-count');
+    var wc = document.getElementById('wishlist-count');
+    if (cc) cc.textContent = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (wc) wc.textContent = wishlist.length;
+  }
+  updateCounts();
+
+  /* ── AUTH UI ───────────────────────────────────────────────────── */
+  var ai = document.getElementById('nav-auth-item');
+  var pi = document.getElementById('nav-profile-item');
+  var av = document.getElementById('header-avatar');
+  if (user) {
+    if (ai) ai.style.display = 'none';
+    if (pi) pi.style.display = 'block';
+    if (av) av.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  /* ── TOAST ─────────────────────────────────────────────────────── */
+  function showToast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || 'success');
+    setTimeout(function () { t.classList.remove('show'); }, 3500);
+  }
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    var ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  /* ── AUTO-FILL IF LOGGED IN ────────────────────────────────────── */
+  if (user) {
+    var nameEl  = document.getElementById('c-name');
+    var emailEl = document.getElementById('c-email');
+    if (nameEl  && user.name)  nameEl.value  = user.name;
+    if (emailEl && user.email) emailEl.value = user.email;
+  }
+
+  /* ── CHAR COUNTER ──────────────────────────────────────────────── */
+  var msgEl    = document.getElementById('c-message');
+  var charCount = document.getElementById('char-count');
+  if (msgEl && charCount) {
+    msgEl.addEventListener('input', function () {
+      var len = msgEl.value.length;
+      charCount.textContent = len + ' / 1000';
+      charCount.classList.toggle('warn', len > 900);
+    });
+  }
+
+  /* ── CLEAR ERRORS ON INPUT ─────────────────────────────────────── */
+  ['c-name', 'c-email', 'c-message'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { el.classList.remove('invalid'); });
+  });
+
+  /* ── CONTACT FORM ──────────────────────────────────────────────── */
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var nameVal = (document.getElementById('c-name').value    || '').trim();
+    var emailVal = (document.getElementById('c-email').value   || '').trim();
+    var msgVal  = (document.getElementById('c-message').value || '').trim();
+    var valid = true;
+
+    /* Validate name */
+    if (nameVal.length < 2) {
+      document.getElementById('c-name').classList.add('invalid');
+      document.getElementById('err-cname').classList.add('visible');
+      valid = false;
+    } else {
+      document.getElementById('c-name').classList.remove('invalid');
+      document.getElementById('err-cname').classList.remove('visible');
+    }
+
+    /* Validate email */
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      document.getElementById('c-email').classList.add('invalid');
+      document.getElementById('err-cemail').classList.add('visible');
+      valid = false;
+    } else {
+      document.getElementById('c-email').classList.remove('invalid');
+      document.getElementById('err-cemail').classList.remove('visible');
+    }
+
+    /* Validate message */
+    if (msgVal.length < 15) {
+      document.getElementById('c-message').classList.add('invalid');
+      document.getElementById('err-cmsg').classList.add('visible');
+      valid = false;
+    } else {
+      document.getElementById('c-message').classList.remove('invalid');
+      document.getElementById('err-cmsg').classList.remove('visible');
+    }
+
+    if (!valid) { showToast('Please fix the highlighted fields.', 'error'); return; }
+
+    /* Disable button & show loading */
+    var btn = document.getElementById('contact-submit-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Sending…';
+
+    /* Try Formspree, fall back to simulated success */
+    var formData = new FormData(document.getElementById('contact-form'));
+    fetch(document.getElementById('contact-form').action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function (res) {
+      showSuccess(nameVal);
+    })
+    .catch(function () {
+      /* Fallback — show success anyway (demo mode) */
+      showSuccess(nameVal);
+    });
+  });
+
+  function showSuccess(name) {
+    document.getElementById('contact-form').style.display   = 'none';
+    document.getElementById('form-success').style.display   = 'block';
+    showToast('Message sent! We\'ll be in touch soon 🏺', 'success');
+  }
+
+  document.getElementById('send-another-btn').addEventListener('click', function () {
+    document.getElementById('contact-form').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    document.getElementById('contact-form').reset();
+    if (charCount) charCount.textContent = '0 / 1000';
+    var btn = document.getElementById('contact-submit-btn');
+    btn.disabled = false;
+    btn.textContent = 'Send Message →';
+  });
+
+  /* ── FAQ ACCORDION ─────────────────────────────────────────────── */
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item    = btn.closest('.faq-item');
+      var isOpen  = item.classList.contains('open');
+
+      /* Close all */
+      document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+
+      /* Open clicked (if it wasn't already open) */
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── SCROLL PROGRESS & REVEAL ──────────────────────────────────── */
+  var progBar = document.getElementById('scroll-progress');
+  function triggerReveals() {
+    ['.reveal', '.reveal-left', '.reveal-right'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+      });
+    });
+  }
+  window.addEventListener('scroll', function () {
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && dh > 0) progBar.style.width = (window.scrollY / dh * 100) + '%';
+    triggerReveals();
+  }, { passive: true });
+  setTimeout(triggerReveals, 120);
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  var dot  = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      dot.style.left  = ring.style.left  = e.clientX + 'px';
+      dot.style.top   = ring.style.top   = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', function (e) {
+      ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea'));
+    });
+  }
+
+  /* ── RIPPLE ────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ripple-btn');
+    if (!btn || btn.disabled) return;
+    var sp = document.createElement('span');
+    var d  = Math.max(btn.clientWidth, btn.clientHeight);
+    var r  = btn.getBoundingClientRect();
+    sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    sp.classList.add('ripple-effect');
+    btn.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 600);
+  });
+
+  /* ── YEAR ──────────────────────────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+}); // end DOMContentLoaded
+</script>
+
+</body></html>

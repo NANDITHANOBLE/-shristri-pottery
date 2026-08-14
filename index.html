@@ -1,0 +1,301 @@
+<html data-type="html" data-identifier="674ecbe6-59bf-4231-8da8-b779773c729e" data-title="Shristi – index.html" data-version="5" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shristi | Art that blooms from Earth</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;--accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;--shadow:0 12px 40px rgba(74,59,50,.08);--header-bg:rgba(253,251,247,.9);--transition:all .4s cubic-bezier(.25,.8,.25,1);--error:#e74c3c;--success:#2ecc71;}
+[data-theme="dark"]{--bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;--accent:#9fa889;--soft:#38322e;--card-bg:#24211f;--shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);}
+html{overflow-x:hidden;}*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s ease,color .4s ease;}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px;}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer;}
+a:hover{color:var(--primary);}
+ul{list-style:none;}
+img{max-width:100%;height:auto;display:block;}
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none;}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s;}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent;}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;background:transparent;z-index:10002;}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s ease-out;}
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{bottom:40px;}.toast.error{background:var(--error);color:#fff;}.toast.success{background:var(--success);color:#fff;}
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3);}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff;}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none;}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg);}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none;}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0;}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1);}
+.reveal.active{opacity:1;transform:translateY(0);}
+.card{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative;}
+.card:hover{transform:translateY(-12px);box-shadow:0 20px 45px rgba(74,59,50,.15);border-color:var(--primary);}
+.wishlist-btn{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.85);border:none;border-radius:50%;width:42px;height:42px;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:.3s cubic-bezier(.175,.885,.32,1.275);z-index:2;box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(4px);color:#ccc;cursor:pointer;}
+.wishlist-btn:hover{transform:scale(1.15);background:#fff;color:#ff6b81;}
+.wishlist-btn.active{color:#ff4757;background:#fff;}
+/* ═══ HEADER — IDENTICAL TO CATALOG PAGE ═══ */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;}
+.logo-container{display:flex;align-items:center;gap:15px;cursor:pointer;}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover;}
+.logo-text h1{font-size:2rem;line-height:1;}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+nav{display:flex;align-items:center;gap:30px;}
+nav ul{display:flex;gap:35px;align-items:center;}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600;}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s cubic-bezier(.25,.8,.25,1);}
+nav a:hover::after,nav a.active::after{width:100%;}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s;}
+.profile-avatar::after{display:none!important;}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important;}
+.controls{display:flex;align-items:center;gap:15px;}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer;}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1);}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg);}
+.cart-wrapper{position:relative;}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer;}
+/* HERO */
+.hero{position:relative;height:90vh;min-height:500px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;}
+.hero-motion-wrapper{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#1a1817;}
+.hero-motion-track{display:flex;height:100%;width:max-content;animation:heroPan 60s linear infinite;}
+.hero-motion-item{height:100%;width:450px;min-width:450px;position:relative;flex-shrink:0;}
+.hero-motion-item img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;}
+@keyframes heroPan{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3),rgba(26,24,23,.85));backdrop-filter:blur(2px);z-index:-1;}
+.hero-content{z-index:1;max-width:800px;padding:0 20px;}
+.fade-up-anim{animation:fadeUpText 1.2s cubic-bezier(.25,.8,.25,1) forwards;opacity:0;transform:translateY(40px);}
+@keyframes fadeUpText{to{opacity:1;transform:translateY(0);}}
+.hero-content h2{font-size:5.5rem;margin-bottom:20px;text-shadow:0 8px 25px rgba(0,0,0,.5);letter-spacing:-1px;}
+.hero-content p{font-size:1.4rem;margin-bottom:40px;font-weight:400;text-shadow:0 2px 10px rgba(0,0,0,.5);}
+.marquee-wrapper{overflow:hidden;display:flex;width:100%;padding:40px 0;background:var(--card-bg);border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);position:relative;}
+.marquee-content{display:flex;width:max-content;animation:marquee 35s linear infinite;}
+.marquee-wrapper:hover .marquee-content{animation-play-state:paused;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.marquee-item{width:320px;min-width:320px;margin:0 20px;cursor:pointer;position:relative;flex-shrink:0;}
+.marquee-img-wrap{width:320px;min-width:320px;height:380px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);position:relative;flex-shrink:0;}
+.marquee-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.8,.25,1);}
+.marquee-item:hover .marquee-img-wrap img{transform:scale(1.08);}
+.section-header{text-align:center;margin:100px 0 60px;}
+.section-header h2{font-size:3rem;margin-bottom:15px;}
+.section-header p{font-size:1.2rem;color:var(--accent);}
+.grid-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px;padding:0 5%;margin-bottom:80px;}
+.product-card .img-wrap{height:380px;overflow:hidden;position:relative;}
+.product-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.8,.25,1);}
+.product-card:hover img{transform:scale(1.08);}
+.product-info{padding:30px;text-align:center;background:var(--card-bg);transition:var(--transition);}
+.product-info h3{font-size:1.5rem;margin-bottom:12px;}
+.product-info .price{color:var(--primary);font-weight:700;margin-bottom:24px;font-size:1.25rem;font-family:'Playfair Display',serif;}
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;margin-top:80px;transition:var(--transition);}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600;flex-wrap:wrap;}
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft);z-index:999;}
+  nav ul.show{display:flex;}
+  .mobile-menu-btn{display:block;}
+  .hero-content h2{font-size:3.5rem;}
+  .marquee-item{width:220px;min-width:220px;}
+  .marquee-img-wrap{width:220px;min-width:220px;height:280px;}
+}
+@media(max-width:600px){
+  .hero-content h2{font-size:2.5rem;}
+  .hero-content p{font-size:1.1rem;}
+  .grid-container{grid-template-columns:1fr;gap:28px;padding:0 4%;}
+  .section-header h2{font-size:2.2rem;}
+  .section-header{margin:60px 0 40px;}
+}
+</style>
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast">✨ Success!</div>
+<!-- ═══ HEADER — EXACT CATALOG PAGE HEADER ═══ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper" aria-label="Wishlist">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper" aria-label="Cart">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-motion-wrapper"><div class="hero-motion-track" id="hero-track"></div></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-up-anim">
+    <h2>Embrace the Earth</h2>
+    <p>Premium handcrafted pottery for the modern minimalist home. Shaped by human hands, fired with passion, designed for slow living.</p>
+    <a href="catalog.html" class="ripple-btn" style="padding:16px 45px;font-size:1.25rem">Shop the Collection</a>
+  </div>
+</div>
+<div class="section-header reveal" style="margin-bottom:20px">
+  <h2>Featured Masterpieces</h2>
+  <p>Curated selections from our latest kiln firing.</p>
+</div>
+<div class="marquee-wrapper reveal"><div class="marquee-content" id="marquee-track"></div></div>
+<div class="section-header reveal" style="margin-top:60px">
+  <h2>Our Bestsellers</h2>
+  <p>The pieces our community keeps returning to.</p>
+</div>
+<div class="grid-container reveal" id="featured-grid"></div>
+<div class="reveal" style="text-align:center;padding:80px 5%;background:var(--soft);margin-top:0">
+  <h2 style="font-size:3rem;margin-bottom:25px">The Art of Slow Living</h2>
+  <p style="max-width:700px;margin:0 auto 40px;font-size:1.15rem">Every curve and imperfection in our pottery tells a story of human touch. Discover the grounding philosophy behind our sustainable craft.</p>
+  <a href="about.html" class="ripple-btn ripple-btn-outline">Read Our Story</a>
+</div>
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a><a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+<script>
+const PRODUCTS=[
+  {id:1,cat:'vase',name:'Charcoal Pitcher',price:3840,img:'IMAGES/mini/insta-item6.jpg',fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=600'},
+  {id:2,cat:'mug',name:'Signature Earthen Mug',price:1920,img:'IMAGES/mini/signature.avif',fb:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=600'},
+  {id:3,cat:'vase',name:'Terracotta Vase',price:4400,img:'IMAGES/mini/tera.avif',fb:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&q=80&w=600'},
+  {id:4,cat:'bowl',name:'Speckled Bowl',price:2560,img:'IMAGES/mini/product-item8.jpg',fb:'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=600'},
+  {id:5,cat:'bowl',name:'Sandstone Plate Set',price:5200,img:'IMAGES/mini/sandstone.avif',fb:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600'},
+  {id:6,cat:'mug',name:'Matcha Chawan',price:3040,img:'IMAGES/mini/Matcha Chawan.avif',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=600'}
+];
+const HERO_IMGS=['IMAGES/mini/insta-item1.jpg','IMAGES/mini/banner-image1 - Copy.jpg','IMAGES/mini/product-item8.jpg','IMAGES/mini/sandstone.avif','IMAGES/mini/tera.avif'];
+const MARQUEE_IMGS=['IMAGES/mini/insta-item2.jpg','IMAGES/mini/banner-image1 - Copy.jpg','IMAGES/mini/insta-item5.jpg','IMAGES/mini/product-item4.jpg','IMAGES/mini/insta-item3.jpg'];
+const HFB='https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=600';
+let cart=JSON.parse(localStorage.getItem('shristi_cart'))||[];
+let wishlist=JSON.parse(localStorage.getItem('shristi_wishlist'))||[];
+const user=JSON.parse(localStorage.getItem('shristi_user'))||null;
+// Theme
+(function(){
+  const t=localStorage.getItem('shristi_theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.textContent=t==='dark'?'☀️':'🌙';
+})();
+document.getElementById('theme-toggle').addEventListener('click',function(){
+  const c=document.documentElement.getAttribute('data-theme');
+  const n=c==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('shristi_theme',n);
+  this.textContent=n==='dark'?'☀️':'🌙';
+});
+// Counts
+function updateCounts(){
+  const cc=document.getElementById('cart-count'),wc=document.getElementById('wishlist-count');
+  if(cc)cc.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  if(wc)wc.textContent=wishlist.length;
+}
+updateCounts();
+// Auth UI — catalog pattern (profile in nav ul)
+(function(){
+  const ai=document.getElementById('nav-auth-item');
+  const pi=document.getElementById('nav-profile-item');
+  const av=document.getElementById('header-avatar');
+  if(user){
+    if(ai)ai.style.display='none';
+    if(pi)pi.style.display='block';
+    if(av)av.textContent=user.name.charAt(0).toUpperCase();
+  }
+})();
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show '+type;
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+// Mobile menu
+document.getElementById('mobile-menu-btn').addEventListener('click',function(){
+  const ul=document.getElementById('nav-links');
+  ul.classList.toggle('show');
+  this.textContent=ul.classList.contains('show')?'✕':'☰';
+});
+// Hero track
+(function(){
+  const t=document.getElementById('hero-track');
+  if(!t)return;
+  const imgs=[...HERO_IMGS,...HERO_IMGS];
+  t.innerHTML=imgs.map(u=>`<div class="hero-motion-item"><img src="${u}" onerror="this.src='${HFB}'" alt="Hero" loading="lazy"></div>`).join('');
+})();
+// Marquee
+(function(){
+  const t=document.getElementById('marquee-track');
+  if(!t)return;
+  const imgs=[...MARQUEE_IMGS,...MARQUEE_IMGS];
+  t.innerHTML=imgs.map((u,i)=>`<div class="marquee-item" onclick="location.href='catalog.html'"><div class="marquee-img-wrap"><img src="${u}" onerror="this.src='${HFB}'" alt="Featured ${i}" loading="lazy"></div></div>`).join('');
+})();
+// Featured grid with direct navigation links
+(function(){
+  const g=document.getElementById('featured-grid');
+  if(!g)return;
+  g.innerHTML=PRODUCTS.slice(0,3).map(p=>{
+    const isW=wishlist.includes(p.id)?'active':'';
+    return `<div class="card product-card"><button class="wishlist-btn ${isW}" data-id="${p.id}">♥</button><div class="img-wrap"><img src="${p.img}" onerror="this.src='${p.fb}'" alt="${p.name}" loading="lazy"></div><div class="product-info"><span style="font-size:.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:6px">${p.cat}</span><h3>${p.name}</h3><p class="price">₹${p.price.toLocaleString('en-IN')}</p><a href="product.html?id=${p.id}" class="ripple-btn ripple-btn-outline view-details" style="width:100%;display:block" data-pid="${p.id}">View Details</a></div></div>`;
+  }).join('');
+  // Wishlist buttons
+  g.querySelectorAll('.wishlist-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      const id=parseInt(btn.dataset.id);
+      if(wishlist.includes(id)){wishlist=wishlist.filter(w=>w!==id);btn.classList.remove('active');showToast('Removed from wishlist');}
+      else{wishlist.push(id);btn.classList.add('active');showToast('Added to wishlist ♥');}
+      localStorage.setItem('shristi_wishlist',JSON.stringify(wishlist));
+      updateCounts();
+    });
+  });
+  // View Details — explicit navigation fix
+  g.querySelectorAll('.view-details').forEach(link=>{
+    link.addEventListener('click',function(e){
+      e.stopPropagation();
+      window.location.href='product.html?id='+this.dataset.pid;
+    });
+  });
+})();
+// Scroll + reveal
+const pb=document.getElementById('scroll-progress');
+function triggerReveals(){document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('active');});}
+window.addEventListener('scroll',()=>{const dh=document.documentElement.scrollHeight-window.innerHeight;if(pb&&dh>0)pb.style.width=(window.scrollY/dh*100)+'%';triggerReveals();},{passive:true});
+setTimeout(triggerReveals,120);
+// Cursor
+const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{dot.style.left=ring.style.left=e.clientX+'px';dot.style.top=ring.style.top=e.clientY+'px';});
+  document.addEventListener('mouseover',e=>{ring.classList.toggle('hovering',!!e.target.closest('a,button,input,select,textarea'));});
+}
+// Ripple
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.ripple-btn');
+  if(!btn||btn.classList.contains('view-details'))return;
+  const sp=document.createElement('span');
+  const d=Math.max(btn.clientWidth,btn.clientHeight);const r=btn.getBoundingClientRect();
+  sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  sp.classList.add('ripple-effect');btn.appendChild(sp);setTimeout(()=>sp.remove(),600);
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body></html>

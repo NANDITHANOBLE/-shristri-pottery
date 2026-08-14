@@ -1,0 +1,556 @@
+<html data-type="html" data-identifier="e7a1c8d2-3b4f-4e9a-8c6d-5f0123456789" data-title="Shristi – about.html" data-version="1" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;
+  --accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;
+  --shadow:0 12px 40px rgba(74,59,50,.08);
+  --header-bg:rgba(253,251,247,.9);
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --error:#e74c3c;--success:#2ecc71;
+}
+[data-theme="dark"]{
+  --bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;
+  --accent:#9fa889;--soft:#38322e;--card-bg:#24211f;
+  --shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+
+/* CURSOR */
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+
+/* TOAST */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap}
+.toast.show{bottom:40px}
+.toast.success{background:var(--success);color:#fff}
+
+/* BUTTONS */
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .9s cubic-bezier(.25,.8,.25,1)}
+.reveal-left.active{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .9s cubic-bezier(.25,.8,.25,1)}
+.reveal-right.active{opacity:1;transform:translateX(0)}
+
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+
+/* HERO BANNER */
+.about-hero{position:relative;height:60vh;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.about-hero-img{position:absolute;inset:0}
+.about-hero-img img{width:100%;height:100%;object-fit:cover}
+.about-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,24,23,.5),rgba(74,59,50,.75))}
+.about-hero-content{position:relative;z-index:2;max-width:700px;padding:0 20px}
+.about-hero-content h2{font-size:4.5rem;margin-bottom:18px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.about-hero-content p{font-size:1.2rem;opacity:.9;line-height:1.8;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hero-tag{display:inline-block;background:rgba(192,126,91,.3);border:1px solid rgba(192,126,91,.5);color:#f0c9a8;padding:7px 20px;border-radius:30px;font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(6px)}
+
+/* ABOUT GRID — exact original */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:80px 5%;align-items:center}
+.about-img{border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.15);width:100%;transition:transform .6s ease}
+.about-img:hover{transform:scale(1.03)}
+
+/* STATS STRIP */
+.stats-strip{background:var(--soft);padding:60px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat-item{padding:20px}
+.stat-num{font-size:3rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--primary);line-height:1;margin-bottom:8px}
+.stat-desc{font-size:.9rem;color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+
+/* VALUES GRID */
+.values-section{padding:80px 5%;background:var(--card-bg)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;margin-top:60px}
+.value-card{padding:36px 28px;background:var(--bg);border:1px solid var(--soft);border-radius:14px;text-align:center;transition:var(--transition);box-shadow:var(--shadow)}
+.value-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 20px 40px rgba(192,126,91,.12)}
+.value-icon{font-size:2.5rem;margin-bottom:18px}
+.value-card h3{font-size:1.3rem;margin-bottom:12px}
+.value-card p{color:var(--accent);font-size:.95rem;line-height:1.8}
+
+/* PROCESS SECTION */
+.process-section{padding:80px 5%}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative;margin-top:60px}
+.process-steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:2px;background:var(--soft);z-index:0}
+.process-step{text-align:center;position:relative;z-index:1;padding:0 15px}
+.process-num{width:64px;height:64px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-family:'Playfair Display',serif;font-weight:700;margin:0 auto 20px;box-shadow:0 8px 20px rgba(192,126,91,.3);transition:transform .3s}
+.process-step:hover .process-num{transform:scale(1.1)}
+.process-step h4{font-size:1.1rem;margin-bottom:10px}
+.process-step p{font-size:.88rem;color:var(--accent);line-height:1.7}
+
+/* TEAM SECTION */
+.team-section{padding:80px 5%;background:var(--soft)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:60px}
+.team-card{background:var(--card-bg);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--soft);transition:var(--transition);text-align:center}
+.team-card:hover{transform:translateY(-8px);border-color:var(--primary)}
+.team-img-wrap{height:240px;overflow:hidden}
+.team-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.team-card:hover .team-img-wrap img{transform:scale(1.06)}
+.team-info{padding:24px 20px}
+.team-info h4{font-size:1.25rem;margin-bottom:5px}
+.team-role{font-size:.85rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.team-info p{font-size:.88rem;color:var(--accent);line-height:1.7}
+
+/* QUOTE SECTION */
+.quote-section{padding:100px 5%;text-align:center;position:relative;overflow:hidden}
+.quote-section::before{content:'"';position:absolute;top:-20px;left:5%;font-size:20rem;color:var(--soft);font-family:'Playfair Display',serif;line-height:1;z-index:0;opacity:.5}
+.quote-text{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.quote-text blockquote{font-size:2rem;font-family:'Playfair Display',serif;font-style:italic;line-height:1.5;margin-bottom:25px}
+.quote-text cite{font-size:1rem;color:var(--accent);font-weight:600}
+
+/* CTA SECTION */
+.cta-section{padding:80px 5%;background:var(--text);color:var(--bg);text-align:center}
+.cta-section h2{font-size:3rem;margin-bottom:18px;color:var(--bg)}
+.cta-section p{font-size:1.15rem;margin-bottom:40px;opacity:.8;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.8}
+.cta-btn-light{background:var(--bg);color:var(--text)}
+.cta-btn-light:hover{background:var(--soft);color:var(--text);transform:translateY(-3px)}
+
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .about-grid{grid-template-columns:1fr;gap:40px;padding:50px 5%}
+  .stats-strip{grid-template-columns:1fr 1fr;gap:20px}
+  .about-hero-content h2{font-size:3rem}
+  .process-steps::before{display:none}
+  .quote-text blockquote{font-size:1.5rem}
+  .cta-section h2{font-size:2.2rem}
+}
+@media(max-width:600px){
+  .stats-strip{grid-template-columns:1fr}
+  .about-hero-content h2{font-size:2.4rem}
+}
+</style>
+
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ ABOUT HERO ══════════════════════════ -->
+<div class="about-hero">
+  <div class="about-hero-img">
+    <img src="IMAGES/mini/banner-image1 - Copy.jpg" onerror="this.src='https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&amp;fit=crop&amp;q=80&amp;w=1400'" alt="Our Pottery Studio">
+  </div>
+  <div class="about-hero-overlay"></div>
+  <div class="about-hero-content">
+    <span class="hero-tag">✦ Est. 2018 — Mumbai, India</span>
+    <h2>Our Story</h2>
+    <p>Where earth meets art, and craft meets soul. Every piece we make is a conversation between the potter and the clay.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════ OUR STORY — exact original about-grid ══════════════════════════ -->
+<div class="about-grid reveal">
+  <div class="reveal-left">
+    <h2 style="font-size:4rem;margin-bottom:25px">Art that blooms<br>from Earth</h2>
+    <p style="margin-bottom:25px;font-size:1.2rem;line-height:1.85">
+      Shristi was born out of a profound desire to reconnect with the earth. <em>"Art that blooms from Earth"</em>
+      isn't just our tagline — it's our entire philosophy, our daily practice, and our reason for being.
+    </p>
+    <p style="margin-bottom:25px;font-size:1.15rem;line-height:1.85">
+      Every piece in our collection is meticulously handcrafted by skilled Indian artisans using locally sourced,
+      sustainable clay. We believe in slow living, mindful consumption, and bringing the quiet luxury of nature
+      into your everyday spaces.
+    </p>
+    <p style="font-size:1.15rem;line-height:1.85">
+      Our eco-friendly practices ensure that from the kiln to your table, we honour the environment that inspires
+      our work. No two Shristi pieces are ever identical — each carries the unique imprint of the human hands that shaped it.
+    </p>
+  </div>
+  <div class="reveal-right">
+    <img src="IMAGES/mini/insta-item1.jpg" onerror="this.src='https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&amp;fit=crop&amp;q=80&amp;w=800'" alt="Our Process" class="about-img">
+  </div>
+</div>
+
+<!-- ══════════════════════════ STATS STRIP ══════════════════════════ -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num" id="cnt-pieces">0</div>
+    <div class="stat-desc">Pieces Crafted</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.15s">
+    <div class="stat-num" id="cnt-artisans">0</div>
+    <div class="stat-desc">Artisans</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.3s">
+    <div class="stat-num" id="cnt-cities">0</div>
+    <div class="stat-desc">Cities Delivered</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.45s">
+    <div class="stat-num" id="cnt-years">0</div>
+    <div class="stat-desc">Years of Craft</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ VALUES — exact original style ══════════════════════════ -->
+<div class="values-section">
+  <div style="text-align:center" class="reveal">
+    <span style="display:block;font-size:.78rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:700">What We Stand For</span>
+    <h2 style="font-size:3rem;margin-bottom:14px">Our Values</h2>
+    <p style="font-size:1.1rem;color:var(--accent);max-width:580px;margin:0 auto">The principles that guide every piece we create, every decision we make.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-icon">🌿</div>
+      <h3>Sustainability</h3>
+      <p>Locally sourced clay, compostable packaging, and zero-waste studio practices. We take our responsibility to the earth seriously.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.15s">
+      <div class="value-icon">🤲</div>
+      <h3>Craftsmanship</h3>
+      <p>Each piece is individually wheel-thrown by skilled artisans. We reject mass production in favour of the irreplaceable human touch.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.3s">
+      <div class="value-icon">🧘</div>
+      <h3>Slow Living</h3>
+      <p>We believe in the beauty of intentionality. Our pottery is designed to slow you down and bring mindfulness to your daily rituals.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.45s">
+      <div class="value-icon">🤝</div>
+      <h3>Fair Trade</h3>
+      <p>Our artisans are paid fairly and work in safe, dignified conditions. Every purchase directly supports rural artisan communities.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ PROCESS ══════════════════════════ -->
+<div class="process-section">
+  <div style="text-align:center" class="reveal">
+    <span style="display:block;font-size:.78rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:700">How It's Made</span>
+    <h2 style="font-size:3rem;margin-bottom:14px">From Earth to Table</h2>
+    <p style="font-size:1.1rem;color:var(--accent);max-width:580px;margin:0 auto">A journey of six careful steps, each one filled with patience and intention.</p>
+  </div>
+  <div class="process-steps reveal" style="transition-delay:.2s">
+    <div class="process-step">
+      <div class="process-num">1</div>
+      <h4>Clay Sourcing</h4>
+      <p>Sustainably sourced local clay, ethically extracted from verified suppliers.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">2</div>
+      <h4>Wedging</h4>
+      <p>Clay is hand-wedged to remove air pockets and achieve uniform consistency.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">3</div>
+      <h4>Wheel Throwing</h4>
+      <p>Skilled artisans shape each piece on a traditional potter's wheel.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">4</div>
+      <h4>Drying</h4>
+      <p>Pieces dry slowly over 24–48 hours to prevent cracking and warping.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">5</div>
+      <h4>Glazing</h4>
+      <p>Lead-free, non-toxic earthy glazes are hand-applied for that signature finish.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">6</div>
+      <h4>Kiln Firing</h4>
+      <p>Fired at 1200°C for exceptional durability and a premium matte surface.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ SECOND STORY GRID — exact original about-grid ══════════════════════════ -->
+<div class="about-grid reveal" style="background:var(--soft);padding:80px 5%">
+  <div class="reveal-right" style="order:2">
+    <h2 style="font-size:3.2rem;margin-bottom:25px">Meet the Hands<br>Behind the Clay</h2>
+    <p style="margin-bottom:25px;font-size:1.15rem;line-height:1.85">
+      Our studio in Mumbai's Artisan District is home to a collective of twelve master potters. Some have been
+      working with clay for over thirty years; others are second-generation craftspeople who grew up watching
+      their parents shape the earth.
+    </p>
+    <p style="margin-bottom:35px;font-size:1.15rem;line-height:1.85">
+      Led by founder Meera Shristi, our team embodies the spirit of collaborative craft — sharing techniques,
+      refining forms, and pushing the boundaries of what handmade pottery can look and feel like.
+    </p>
+    <a href="contact.html" class="ripple-btn" style="padding:15px 38px">Visit Our Studio</a>
+  </div>
+  <div class="reveal-left" style="order:1">
+    <img src="IMAGES/mini/insta-item3.jpg" onerror="this.src='https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?auto=format&amp;fit=crop&amp;q=80&amp;w=800'" alt="Our Artisans" class="about-img">
+  </div>
+</div>
+
+<!-- ══════════════════════════ TEAM ══════════════════════════ -->
+<div class="team-section">
+  <div style="text-align:center" class="reveal">
+    <span style="display:block;font-size:.78rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:700">The People</span>
+    <h2 style="font-size:3rem;margin-bottom:14px">Our Core Team</h2>
+    <p style="font-size:1.1rem;color:var(--accent);max-width:580px;margin:0 auto">The passionate souls who bring Shristi to life every single day.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-img-wrap">
+        <img src="IMAGES/mini/insta-item2.jpg" onerror="this.src='https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;q=80&amp;w=400'" alt="Meera Shristi">
+      </div>
+      <div class="team-info">
+        <h4>Meera Shristi</h4>
+        <p class="team-role">Founder &amp; Head Potter</p>
+        <p>30+ years of experience on the wheel. Meera's hands have shaped thousands of pieces, each one a quiet meditation.</p>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:.15s">
+      <div class="team-img-wrap">
+        <img src="IMAGES/mini/insta-item5.jpg" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;q=80&amp;w=400'" alt="Arjun Patel">
+      </div>
+      <div class="team-info">
+        <h4>Arjun Patel</h4>
+        <p class="team-role">Master Glazer</p>
+        <p>Arjun's unique earthy glaze formulas are entirely his own — developed over 15 years of experimentation.</p>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:.3s">
+      <div class="team-img-wrap">
+        <img src="IMAGES/mini/insta-item6.jpg" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;q=80&amp;w=400'" alt="Kavita Nair">
+      </div>
+      <div class="team-info">
+        <h4>Kavita Nair</h4>
+        <p class="team-role">Studio Manager</p>
+        <p>Kavita ensures every Shristi piece meets our exacting quality standards before it leaves our hands.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ QUOTE ══════════════════════════ -->
+<div class="quote-section">
+  <div class="quote-text reveal">
+    <blockquote>
+      "The pot is the potter. Every mark, every curve, every imperfection — they are all autobiography written in clay."
+    </blockquote>
+    <cite>— Meera Shristi, Founder</cite>
+  </div>
+</div>
+
+<!-- ══════════════════════════ CTA ══════════════════════════ -->
+<div class="cta-section">
+  <div class="reveal">
+    <h2>Hold a Piece of Our Story</h2>
+    <p>Every Shristi piece carries the warmth of human hands, the spirit of the earth, and the patience of slow craft. Find yours today.</p>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+      <a href="catalog.html" class="ripple-btn cta-btn-light" style="padding:16px 44px;font-size:1.1rem">Shop the Collection</a>
+      <a href="contact.html" class="ripple-btn ripple-btn-outline" style="padding:16px 44px;font-size:1.1rem;border-color:rgba(255,255,255,.5);color:var(--bg)">Visit Our Studio</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  var cart     = JSON.parse(localStorage.getItem('shristi_cart'))     || [];
+  var wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  var user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+
+  /* ── THEME ─────────────────────────────────────────────────────── */
+  var savedTheme = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', function () {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  /* ── COUNTS ────────────────────────────────────────────────────── */
+  function updateCounts() {
+    var cc = document.getElementById('cart-count');
+    var wc = document.getElementById('wishlist-count');
+    if (cc) cc.textContent = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (wc) wc.textContent = wishlist.length;
+  }
+  updateCounts();
+
+  /* ── AUTH UI ───────────────────────────────────────────────────── */
+  var ai = document.getElementById('nav-auth-item');
+  var pi = document.getElementById('nav-profile-item');
+  var av = document.getElementById('header-avatar');
+  if (user) {
+    if (ai) ai.style.display = 'none';
+    if (pi) pi.style.display = 'block';
+    if (av) av.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    var ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  /* ── ANIMATED COUNTERS ──────────────────────────────────────────── */
+  var counters = [
+    { id: 'cnt-pieces',   target: 4800, suffix: '+' },
+    { id: 'cnt-artisans', target: 12,   suffix: '' },
+    { id: 'cnt-cities',   target: 38,   suffix: '+' },
+    { id: 'cnt-years',    target: 6,    suffix: '' }
+  ];
+  var countersStarted = false;
+
+  function startCounters() {
+    if (countersStarted) return;
+    counters.forEach(function (c) {
+      var el = document.getElementById(c.id);
+      if (!el) return;
+      var start = 0;
+      var duration = 1800;
+      var step = c.target / (duration / 16);
+      var timer = setInterval(function () {
+        start += step;
+        if (start >= c.target) { start = c.target; clearInterval(timer); }
+        el.textContent = Math.floor(start).toLocaleString('en-IN') + c.suffix;
+      }, 16);
+    });
+    countersStarted = true;
+  }
+
+  /* ── SCROLL PROGRESS & REVEAL ──────────────────────────────────── */
+  var progBar = document.getElementById('scroll-progress');
+  function triggerReveals() {
+    var revealTypes = ['.reveal', '.reveal-left', '.reveal-right'];
+    revealTypes.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+      });
+    });
+
+    /* Start counters when stats strip is in view */
+    var strip = document.querySelector('.stats-strip');
+    if (strip && strip.getBoundingClientRect().top < window.innerHeight - 60) startCounters();
+  }
+  window.addEventListener('scroll', function () {
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && dh > 0) progBar.style.width = (window.scrollY / dh * 100) + '%';
+    triggerReveals();
+  }, { passive: true });
+  setTimeout(triggerReveals, 120);
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  var dot  = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      dot.style.left  = ring.style.left  = e.clientX + 'px';
+      dot.style.top   = ring.style.top   = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', function (e) {
+      ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea'));
+    });
+  }
+
+  /* ── RIPPLE ────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ripple-btn');
+    if (!btn || btn.disabled) return;
+    var sp = document.createElement('span');
+    var d  = Math.max(btn.clientWidth, btn.clientHeight);
+    var r  = btn.getBoundingClientRect();
+    sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    sp.classList.add('ripple-effect');
+    btn.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 600);
+  });
+
+  /* ── YEAR ──────────────────────────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+}); // end DOMContentLoaded
+</script>
+
+</body></html>
