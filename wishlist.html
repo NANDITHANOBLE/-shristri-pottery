@@ -1,0 +1,479 @@
+<html data-type="html" data-identifier="045898a7-2dc2-4661-ad4d-7917aa9738a0" data-title="Shristi – wishlist.html" data-version="1" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;
+  --accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;
+  --shadow:0 12px 40px rgba(74,59,50,.08);
+  --header-bg:rgba(253,251,247,.9);
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --error:#e74c3c;--success:#2ecc71;
+}
+[data-theme="dark"]{
+  --bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;
+  --accent:#9fa889;--soft:#38322e;--card-bg:#24211f;
+  --shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+
+/* CURSOR */
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+
+/* TOAST */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap}
+.toast.show{bottom:40px}
+.toast.error{background:var(--error);color:#fff}
+.toast.success{background:var(--success);color:#fff}
+
+/* BUTTONS */
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* CARD */
+.card{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative}
+.card:hover{transform:translateY(-12px);box-shadow:0 20px 45px rgba(74,59,50,.15);border-color:var(--primary)}
+
+/* WISHLIST BTN */
+.wishlist-btn{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.85);border:none;border-radius:50%;width:42px;height:42px;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:.3s cubic-bezier(.175,.885,.32,1.275);z-index:2;box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(4px);color:#ccc;cursor:pointer}
+.wishlist-btn:hover{transform:scale(1.15);background:#fff;color:#ff6b81}
+.wishlist-btn.active{color:#ff4757;background:#fff}
+
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+
+/* SECTION HEADER — exact original */
+.section-header{text-align:center;margin:60px 0 60px}
+.section-header h2{font-size:3rem;margin-bottom:15px}
+.section-header p{font-size:1.2rem;color:var(--accent)}
+
+/* PRODUCT GRID — exact original */
+.grid-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px;padding:0 5%;margin-bottom:80px}
+.product-card .img-wrap{height:380px;overflow:hidden;position:relative}
+.product-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.8,.25,1)}
+.product-card:hover img{transform:scale(1.08)}
+.product-info{padding:30px;text-align:center;background:var(--card-bg)}
+.product-info h3{font-size:1.5rem;margin-bottom:12px}
+.product-info .price{color:var(--primary);font-weight:700;margin-bottom:24px;font-size:1.25rem;font-family:'Playfair Display',serif}
+
+/* WISHLIST TOOLBAR */
+.wishlist-toolbar{display:flex;justify-content:space-between;align-items:center;padding:0 5%;margin-bottom:30px;flex-wrap:wrap;gap:15px}
+.wish-count-badge{background:var(--soft);color:var(--text);padding:8px 20px;border-radius:20px;font-size:.9rem;font-weight:700;font-family:'Playfair Display',serif}
+.wish-count-badge span{color:var(--primary)}
+
+/* EMPTY STATE — exact original */
+.empty-wishlist{grid-column:1/-1;text-align:center;padding:80px 20px;background:var(--card-bg);border-radius:16px;border:1px solid var(--soft);box-shadow:var(--shadow)}
+
+/* CARD REMOVE ANIMATION */
+.product-card.removing{animation:cardFade .4s ease forwards}
+@keyframes cardFade{to{opacity:0;transform:scale(.9) translateY(-10px)}}
+
+/* MOVE-ALL BAR */
+.move-all-bar{background:var(--soft);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);margin-bottom:20px}
+.move-all-bar p{font-size:.95rem;font-weight:600}
+
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;margin-top:80px}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .section-header h2{font-size:2.4rem}
+}
+</style>
+
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper active">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ SECTION HEADER ══════════════════════════ -->
+<div class="section-header reveal" style="margin-top:60px">
+  <h2>My Wishlist</h2>
+  <p>Pieces you've felt a special connection with.</p>
+</div>
+
+<!-- WISHLIST TOOLBAR (hidden when empty) -->
+<div class="wishlist-toolbar reveal" id="wishlist-toolbar" style="display:none">
+  <div class="wish-count-badge">
+    <span id="wish-item-count">0</span> piece<span id="wish-plural">s</span> saved
+  </div>
+  <button id="clear-wishlist-btn" class="ripple-btn ripple-btn-outline" style="padding:10px 22px;font-size:.9rem;border-color:var(--error);color:var(--error)">
+    🗑 Clear Wishlist
+  </button>
+</div>
+
+<!-- MOVE ALL TO CART BAR (hidden when empty) -->
+<div class="move-all-bar reveal" id="move-all-bar" style="display:none">
+  <p>🛒 Ready to bring these home?</p>
+  <button id="add-all-btn" class="ripple-btn" style="padding:11px 28px;font-size:.95rem">
+    Add All to Cart
+  </button>
+</div>
+
+<!-- ══════════════════════════ WISHLIST GRID ══════════════════════════ -->
+<div class="grid-container reveal" id="wishlist-grid"></div>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── SHARED DATA ─────────────────────────────────────────────────── */
+  var PRODUCTS = [
+    {id:1,cat:'vase',name:'Charcoal Pitcher',     price:3840,
+     img:'IMAGES/mini/insta-item6.jpg',
+     fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=600'},
+    {id:2,cat:'mug', name:'Signature Earthen Mug',price:1920,
+     img:'IMAGES/mini/signature.avif',
+     fb:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=600'},
+    {id:3,cat:'vase',name:'Terracotta Vase',       price:4400,
+     img:'IMAGES/mini/tera.avif',
+     fb:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&q=80&w=600'},
+    {id:4,cat:'bowl',name:'Speckled Bowl',         price:2560,
+     img:'IMAGES/mini/product-item8.jpg',
+     fb:'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=600'},
+    {id:5,cat:'bowl',name:'Sandstone Plate Set',   price:5200,
+     img:'IMAGES/mini/sandstone.avif',
+     fb:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600'},
+    {id:6,cat:'mug', name:'Matcha Chawan',         price:3040,
+     img:'IMAGES/mini/Matcha Chawan.avif',
+     fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=600'}
+  ];
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  var cart     = JSON.parse(localStorage.getItem('shristi_cart'))     || [];
+  var wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  var user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+
+  /* ── THEME ─────────────────────────────────────────────────────── */
+  var savedTheme = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', function () {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  /* ── AUTH UI ───────────────────────────────────────────────────── */
+  var ai = document.getElementById('nav-auth-item');
+  var pi = document.getElementById('nav-profile-item');
+  var av = document.getElementById('header-avatar');
+  if (user) {
+    if (ai) ai.style.display = 'none';
+    if (pi) pi.style.display = 'block';
+    if (av) av.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  /* ── TOAST ─────────────────────────────────────────────────────── */
+  function showToast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || 'success');
+    setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    var ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  /* ── SAVE STATE ────────────────────────────────────────────────── */
+  function saveWishlist() {
+    localStorage.setItem('shristi_wishlist', JSON.stringify(wishlist));
+  }
+  function saveCart() {
+    localStorage.setItem('shristi_cart', JSON.stringify(cart));
+  }
+
+  /* ── UPDATE ALL COUNTS ─────────────────────────────────────────── */
+  function updateCounts() {
+    var cc = document.getElementById('cart-count');
+    var wc = document.getElementById('wishlist-count');
+    var wic = document.getElementById('wish-item-count');
+    var wp  = document.getElementById('wish-plural');
+    if (cc)  cc.textContent  = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (wc)  wc.textContent  = wishlist.length;
+    if (wic) wic.textContent = wishlist.length;
+    if (wp)  wp.textContent  = wishlist.length !== 1 ? 's' : '';
+  }
+
+  /* ── ADD TO CART HELPER ────────────────────────────────────────── */
+  function addToCart(product, qty) {
+    qty = qty || 1;
+    var existing = null;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].id === product.id) { existing = cart[i]; break; }
+    }
+    if (existing) { existing.qty += qty; }
+    else           { cart.push({ id: product.id, cat: product.cat, name: product.name, price: product.price, img: product.img, fb: product.fb, qty: qty }); }
+    saveCart();
+    updateCounts();
+  }
+
+  /* ── RENDER WISHLIST — exact original layout ───────────────────── */
+  function renderWishlist() {
+    var grid    = document.getElementById('wishlist-grid');
+    var toolbar = document.getElementById('wishlist-toolbar');
+    var moveBar = document.getElementById('move-all-bar');
+    if (!grid) return;
+
+    updateCounts();
+
+    /* Filter valid items */
+    var items = PRODUCTS.filter(function (p) { return wishlist.indexOf(p.id) !== -1; });
+
+    /* Show / hide toolbar and move bar */
+    if (toolbar) toolbar.style.display = items.length > 0 ? 'flex' : 'none';
+    if (moveBar) moveBar.style.display  = items.length > 0 ? 'flex' : 'none';
+
+    /* EMPTY STATE — exact original */
+    if (items.length === 0) {
+      grid.innerHTML =
+        '<div class="empty-wishlist">' +
+          '<div style="font-size:4rem;margin-bottom:20px;color:var(--soft)">🤍</div>' +
+          '<h3 style="font-size:1.8rem;margin-bottom:20px;font-family:\'Playfair Display\',serif">Your wishlist is empty</h3>' +
+          '<p style="margin-bottom:30px;color:var(--accent)">Save pieces you love to find them here later.</p>' +
+          '<a href="catalog.html" class="ripple-btn">Discover Pieces</a>' +
+        '</div>';
+      return;
+    }
+
+    /* PRODUCT CARDS — exact original */
+    grid.innerHTML = items.map(function (p) {
+      return (
+        '<div class="card product-card" id="wcard-' + p.id + '">' +
+          '<button class="wishlist-btn active" data-id="' + p.id + '" title="Remove from Wishlist">♥</button>' +
+          '<div class="img-wrap">' +
+            '<img src="' + p.img + '" onerror="this.src=\'' + p.fb + '\'" alt="' + p.name + '" loading="lazy">' +
+          '</div>' +
+          '<div class="product-info">' +
+            '<span style="font-size:.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:6px">' + p.cat + '</span>' +
+            '<h3>' + p.name + '</h3>' +
+            '<p class="price">₹' + p.price.toLocaleString('en-IN') + '</p>' +
+            '<button class="ripple-btn add-to-cart-wish" data-id="' + p.id + '"' +
+              ' style="width:100%;margin-bottom:14px;padding:13px;font-size:1rem">🛒 Add to Cart</button>' +
+            '<a href="product.html?id=' + p.id + '" class="ripple-btn ripple-btn-outline"' +
+              ' style="width:100%;display:block;padding:11px;font-size:.95rem">View Details</a>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    /* WISHLIST HEART BUTTONS (remove) */
+    grid.querySelectorAll('.wishlist-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id   = parseInt(btn.dataset.id);
+        var card = document.getElementById('wcard-' + id);
+
+        /* Animate out */
+        if (card) {
+          card.classList.add('removing');
+          setTimeout(function () {
+            wishlist = wishlist.filter(function (w) { return w !== id; });
+            saveWishlist();
+            renderWishlist();
+            triggerReveals();
+          }, 380);
+        }
+        showToast('Removed from wishlist');
+      });
+    });
+
+    /* ADD TO CART BUTTONS */
+    grid.querySelectorAll('.add-to-cart-wish').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id      = parseInt(btn.dataset.id);
+        var product = PRODUCTS.filter(function (p) { return p.id === id; })[0];
+        if (!product) return;
+        addToCart(product, 1);
+
+        /* Visual feedback on button */
+        var orig = btn.textContent;
+        btn.textContent = '✅ Added!';
+        btn.style.background = 'var(--success)';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 1800);
+
+        showToast(product.name + ' added to cart ✓', 'success');
+      });
+    });
+
+    triggerReveals();
+  }
+
+  /* ── CLEAR WISHLIST ────────────────────────────────────────────── */
+  document.getElementById('clear-wishlist-btn').addEventListener('click', function () {
+    if (!confirm('Clear your entire wishlist?')) return;
+    wishlist = [];
+    saveWishlist();
+    renderWishlist();
+    showToast('Wishlist cleared');
+  });
+
+  /* ── ADD ALL TO CART ───────────────────────────────────────────── */
+  document.getElementById('add-all-btn').addEventListener('click', function () {
+    var items = PRODUCTS.filter(function (p) { return wishlist.indexOf(p.id) !== -1; });
+    if (items.length === 0) return;
+    items.forEach(function (p) { addToCart(p, 1); });
+    showToast('All ' + items.length + ' pieces added to cart 🛒', 'success');
+
+    var orig = this.textContent;
+    this.textContent = '✅ All Added!';
+    this.style.background = 'var(--success)';
+    this.disabled = true;
+    var self = this;
+    setTimeout(function () {
+      self.textContent = orig;
+      self.style.background = '';
+      self.disabled = false;
+    }, 2000);
+  });
+
+  /* ── INITIAL RENDER ────────────────────────────────────────────── */
+  renderWishlist();
+
+  /* ── SCROLL PROGRESS & REVEAL ──────────────────────────────────── */
+  var progBar = document.getElementById('scroll-progress');
+  function triggerReveals() {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && dh > 0) progBar.style.width = (window.scrollY / dh * 100) + '%';
+    triggerReveals();
+  }, { passive: true });
+  setTimeout(triggerReveals, 120);
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  var dot  = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      dot.style.left  = ring.style.left  = e.clientX + 'px';
+      dot.style.top   = ring.style.top   = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', function (e) {
+      ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea'));
+    });
+  }
+
+  /* ── RIPPLE ────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ripple-btn');
+    if (!btn || btn.disabled) return;
+    var sp = document.createElement('span');
+    var d  = Math.max(btn.clientWidth, btn.clientHeight);
+    var r  = btn.getBoundingClientRect();
+    sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    sp.classList.add('ripple-effect');
+    btn.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 600);
+  });
+
+  /* ── YEAR ──────────────────────────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+}); // end DOMContentLoaded
+</script>
+
+</body></html>

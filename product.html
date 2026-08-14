@@ -1,0 +1,804 @@
+<html data-type="html" data-identifier="b2c3d4e5-f6a7-8901-bcde-f23456789012" data-title="Shristi – product.html" data-version="2" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;--accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;--shadow:0 12px 40px rgba(74,59,50,.08);--header-bg:rgba(253,251,247,.9);--transition:all .4s cubic-bezier(.25,.8,.25,1);--error:#e74c3c;--success:#2ecc71;}
+[data-theme="dark"]{--bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;--accent:#9fa889;--soft:#38322e;--card-bg:#24211f;--shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);}
+html{overflow-x:hidden;}*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s ease,color .4s ease;}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px;}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer;}
+a:hover{color:var(--primary);}ul{list-style:none;}img{max-width:100%;height:auto;}
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none;}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s;}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent;}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;background:transparent;z-index:10002;}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s ease-out;}
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{bottom:40px;}.toast.error{background:var(--error);color:#fff;}.toast.success{background:var(--success);color:#fff;}
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3);}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff;}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none;}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg);}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none;}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0;}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1);}
+.reveal.active{opacity:1;transform:translateY(0);}
+.card{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative;}
+.card:hover{transform:translateY(-10px);box-shadow:0 20px 45px rgba(74,59,50,.15);border-color:var(--primary);}
+.wishlist-btn{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.85);border:none;border-radius:50%;width:42px;height:42px;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:.3s cubic-bezier(.175,.885,.32,1.275);z-index:2;box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(4px);color:#ccc;cursor:pointer;}
+.wishlist-btn:hover,.wishlist-btn.active{color:#ff4757;background:#fff;transform:scale(1.12);}
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;}
+.logo-container{display:flex;align-items:center;gap:15px;cursor:pointer;}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover;}
+.logo-text h1{font-size:2rem;line-height:1;}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+nav{display:flex;align-items:center;gap:30px;}
+nav ul{display:flex;gap:35px;align-items:center;}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600;}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s cubic-bezier(.25,.8,.25,1);}
+nav a:hover::after,nav a.active::after{width:100%;}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s;}
+.profile-avatar::after{display:none!important;}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important;}
+.controls{display:flex;align-items:center;gap:15px;}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer;}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1);}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg);}
+.cart-wrapper{position:relative;}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer;}
+/* BREADCRUMB */
+.breadcrumb{padding:22px 5% 0;display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--accent);flex-wrap:wrap;}
+.breadcrumb a{color:var(--accent);font-weight:600;transition:color .3s;}
+.breadcrumb a:hover{color:var(--primary);}
+.breadcrumb span{opacity:.5;}
+/* PRODUCT LAYOUT */
+.product-section{display:flex;gap:70px;padding:40px 5%;max-width:1200px;margin:auto;}
+/* GALLERY */
+.product-gallery{flex:1;min-width:0;}
+.main-img-container{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in;background:var(--card-bg);border:1px solid var(--soft);margin-bottom:16px;}
+.main-img-container img{width:100%;height:520px;object-fit:cover;transition:transform .7s cubic-bezier(.25,.8,.25,1),opacity .25s ease;display:block;}
+.main-img-container:hover img{transform:scale(1.08);}
+.main-img-container img.fading{opacity:0;}
+.zoom-badge{position:absolute;bottom:16px;right:16px;background:rgba(253,251,247,.9);color:var(--accent);font-size:.75rem;padding:6px 12px;border-radius:20px;backdrop-filter:blur(6px);font-weight:600;pointer-events:none;}
+/* THUMBNAILS */
+.thumbnail-row{display:flex;gap:12px;flex-wrap:wrap;}
+.thumb-item{width:80px;height:80px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid var(--soft);transition:all .3s;flex-shrink:0;}
+.thumb-item:hover,.thumb-item.active{border-color:var(--primary);transform:scale(1.05);}
+.thumb-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.thumb-item:hover img{transform:scale(1.1);}
+/* PRODUCT META */
+.product-meta{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;}
+.product-cat-tag{display:inline-block;font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-weight:700;margin-bottom:10px;background:var(--soft);padding:5px 14px;border-radius:20px;}
+.product-meta h2{font-size:3.2rem;margin-bottom:12px;line-height:1.1;}
+/* RATING */
+.rating-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.stars{color:var(--primary);font-size:1.15rem;letter-spacing:2px;}
+.rating-num{font-size:.9rem;font-weight:700;color:var(--text);}
+.review-link{font-size:.85rem;color:var(--accent);text-decoration:underline;cursor:pointer;transition:color .3s;}
+.review-link:hover{color:var(--primary);}
+/* STOCK */
+.stock-row{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.stock-badge{padding:5px 14px;border-radius:20px;font-size:.78rem;font-weight:700;letter-spacing:.5px;}
+.in-stock{background:rgba(46,204,113,.12);color:#27ae60;}
+.low-stock{background:rgba(192,126,91,.15);color:var(--primary);}
+.out-stock{background:rgba(231,76,60,.1);color:var(--error);}
+.sku-text{font-size:.78rem;color:var(--accent);}
+/* PRICE */
+.price-row{margin-bottom:22px;}
+.main-price{font-size:2.2rem;color:var(--primary);font-weight:700;font-family:'Playfair Display',serif;}
+.original-price{font-size:1.1rem;color:var(--accent);text-decoration:line-through;margin-left:12px;}
+.discount-badge{background:rgba(46,204,113,.15);color:#27ae60;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:12px;margin-left:10px;}
+/* DESCRIPTION */
+.product-desc{font-size:1.05rem;line-height:1.85;margin-bottom:22px;color:var(--text);opacity:.9;}
+/* SPECS */
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;background:var(--bg);border-radius:10px;padding:18px;border:1px solid var(--soft);}
+.spec-item label{font-size:.75rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:3px;}
+.spec-item span{font-size:.92rem;font-weight:600;color:var(--text);}
+/* DELIVERY */
+.delivery-box{background:var(--soft);border-radius:10px;padding:16px 18px;margin-bottom:22px;display:flex;flex-direction:column;gap:8px;}
+.delivery-row{display:flex;align-items:center;gap:10px;font-size:.9rem;}
+.delivery-icon{font-size:1.1rem;flex-shrink:0;}
+/* QTY SELECTOR */
+.qty-row{display:flex;align-items:center;gap:20px;margin-bottom:28px;}
+.qty-selector{display:flex;align-items:center;gap:0;border:2px solid var(--soft);border-radius:8px;overflow:hidden;}
+.qty-btn{background:var(--bg);border:none;width:42px;height:42px;font-size:1.3rem;color:var(--text);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;}
+.qty-btn:hover{background:var(--soft);color:var(--primary);}
+.qty-input{width:56px;height:42px;text-align:center;border:none;border-left:2px solid var(--soft);border-right:2px solid var(--soft);background:var(--card-bg);color:var(--text);font-weight:bold;font-size:1rem;font-family:'Lora',serif;outline:none;}
+/* CTA BUTTONS */
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+.cta-row .ripple-btn{flex:1;min-width:160px;padding:16px;font-size:1.05rem;}
+.wishlist-action-btn{background:none;border:1.5px solid var(--soft);border-radius:8px;padding:12px 20px;color:var(--accent);font-family:'Lora',serif;font-size:.92rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:8px;font-weight:600;}
+.wishlist-action-btn:hover,.wishlist-action-btn.wished{border-color:var(--primary);color:var(--primary);background:rgba(192,126,91,.06);}
+/* SHARE */
+.share-row{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--soft);margin-top:6px;}
+.share-label{font-size:.82rem;color:var(--accent);font-weight:600;}
+.share-btn{background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;padding:8px 16px;font-size:.82rem;color:var(--accent);cursor:pointer;transition:.3s;font-family:'Lora',serif;display:flex;align-items:center;gap:6px;font-weight:600;}
+.share-btn:hover{border-color:var(--primary);color:var(--primary);}
+/* TABS */
+.tabs-section{max-width:1200px;margin:0 auto;padding:0 5% 40px;}
+.tab-nav{display:flex;border-bottom:2px solid var(--soft);margin-bottom:32px;gap:0;}
+.tab-btn{padding:14px 30px;background:none;border:none;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--accent);cursor:pointer;position:relative;transition:color .3s;}
+.tab-btn::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--primary);transition:width .3s;}
+.tab-btn.active{color:var(--primary);}
+.tab-btn.active::after{width:100%;}
+.tab-panel{display:none;animation:tabFade .4s ease;}
+.tab-panel.active{display:block;}
+@keyframes tabFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.tab-list{list-style:circle;padding-left:22px;line-height:2.2;font-size:1.02rem;color:var(--text);opacity:.9;}
+/* REVIEWS */
+.reviews-section{max-width:1200px;margin:0 auto;padding:0 5% 60px;}
+.reviews-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:16px;}
+.reviews-header h2{font-size:2.2rem;}
+.overall-rating{display:flex;align-items:center;gap:18px;background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;padding:18px 24px;box-shadow:var(--shadow);}
+.rating-big{font-size:3rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--primary);line-height:1;}
+.rating-breakdown{font-size:.85rem;color:var(--accent);}
+.review-card{background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow);transition:var(--transition);}
+.review-card:hover{border-color:var(--primary);transform:translateY(-3px);}
+.review-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.reviewer{font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px;}
+.verified-badge{font-size:.72rem;background:rgba(46,204,113,.12);color:#27ae60;padding:3px 8px;border-radius:10px;font-weight:700;}
+.review-stars{color:var(--primary);font-size:1rem;letter-spacing:2px;}
+.review-date{font-size:.8rem;color:var(--accent);}
+.review-text{font-size:.95rem;line-height:1.75;color:var(--text);opacity:.88;}
+/* SECTION HEADER */
+.section-header{text-align:center;margin:60px 0 40px;}
+.section-header h2{font-size:2.8rem;margin-bottom:12px;}
+.section-header p{font-size:1.1rem;color:var(--accent);}
+/* PRODUCT GRID */
+.grid-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px;padding:0 5%;margin-bottom:80px;}
+.product-card .img-wrap{height:320px;overflow:hidden;position:relative;}
+.product-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.8,.25,1);}
+.product-card:hover img{transform:scale(1.08);}
+.product-info{padding:24px;text-align:center;background:var(--card-bg);}
+.product-info h3{font-size:1.3rem;margin-bottom:8px;}
+.product-info .price{color:var(--primary);font-weight:700;margin-bottom:18px;font-size:1.15rem;font-family:'Playfair Display',serif;}
+/* RECENTLY VIEWED */
+.recently-viewed{max-width:1200px;margin:0 auto;padding:0 5% 60px;}
+/* FEATURE TAGS */
+.feature-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+.feature-tag{padding:6px 14px;background:var(--soft);border-radius:20px;font-size:.78rem;font-weight:700;letter-spacing:.5px;color:var(--text);}
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;transition:var(--transition);}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600;flex-wrap:wrap;}
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft);z-index:999;}
+  nav ul.show{display:flex;}
+  .mobile-menu-btn{display:block;}
+  .product-section{flex-direction:column;gap:36px;padding:28px 5%;}
+  .main-img-container img{height:380px;}
+  .product-meta h2{font-size:2.5rem;}
+  .spec-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .product-meta h2{font-size:2rem;}
+  .main-img-container img{height:300px;}
+  .tab-btn{padding:12px 18px;font-size:.9rem;}
+  .cta-row .ripple-btn{min-width:100%;flex:none;}
+  .section-header h2{font-size:2.2rem;}
+  .grid-container{grid-template-columns:1fr;padding:0 4%;}
+}
+</style>
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+<!-- HEADER -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html" class="active">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a><span>›</span>
+  <a href="catalog.html">Catalog</a><span>›</span>
+  <span id="bc-name" style="color:var(--text);font-weight:600">Product</span>
+</div>
+<!-- PRODUCT SECTION -->
+<div class="product-section reveal">
+  <!-- GALLERY -->
+  <div class="product-gallery">
+    <div class="main-img-container">
+      <img id="main-product-img" src="" alt="Product" loading="lazy">
+      <span class="zoom-badge">🔍 Hover to zoom</span>
+    </div>
+    <div class="thumbnail-row" id="thumbnail-row"></div>
+  </div>
+  <!-- META -->
+  <div class="product-meta">
+    <span class="product-cat-tag" id="prod-cat">Category</span>
+    <h2 id="prod-name">Loading…</h2>
+    <div class="rating-row">
+      <span class="stars" id="prod-stars">★★★★★</span>
+      <span class="rating-num" id="prod-rating">4.8</span>
+      <span class="review-link" id="prod-review-count" onclick="document.getElementById('reviews-section').scrollIntoView({behavior:'smooth'})">24 reviews</span>
+    </div>
+    <div class="stock-row">
+      <span class="stock-badge in-stock" id="stock-badge">● In Stock</span>
+      <span class="sku-text" id="prod-sku">SKU: SHR-001</span>
+    </div>
+    <div class="price-row">
+      <span class="main-price" id="prod-price">₹0</span>
+    </div>
+    <p class="product-desc" id="prod-desc">Loading product description…</p>
+    <div class="spec-grid" id="spec-grid">
+      <div class="spec-item"><label>Material</label><span id="s-material">—</span></div>
+      <div class="spec-item"><label>Dimensions</label><span id="s-dimensions">—</span></div>
+      <div class="spec-item"><label>Weight</label><span id="s-weight">—</span></div>
+      <div class="spec-item"><label>Finish</label><span>Handcrafted Matte</span></div>
+    </div>
+    <div class="feature-tags">
+      <span class="feature-tag">🍽️ Dishwasher Safe</span>
+      <span class="feature-tag">📡 Microwave Safe</span>
+      <span class="feature-tag">🌿 Lead-Free Glaze</span>
+      <span class="feature-tag">🤲 Handmade</span>
+    </div>
+    <div class="delivery-box">
+      <div class="delivery-row"><span class="delivery-icon">🚚</span> <span>Free shipping on orders above ₹2,000</span></div>
+      <div class="delivery-row"><span class="delivery-icon">📅</span> <span>Estimated delivery: <strong id="delivery-date">5–7 business days</strong></span></div>
+      <div class="delivery-row"><span class="delivery-icon">🔄</span> <span>7-day hassle-free returns</span></div>
+      <div class="delivery-row"><span class="delivery-icon">🔒</span> <span>Secure, encrypted checkout</span></div>
+    </div>
+    <div class="qty-row">
+      <div class="qty-selector">
+        <button class="qty-btn" id="qty-minus">−</button>
+        <input type="number" class="qty-input" id="prod-qty" value="1" min="1" max="20" readonly="">
+        <button class="qty-btn" id="qty-plus">+</button>
+      </div>
+      <span style="font-size:.88rem;color:var(--accent);font-weight:600" id="stock-text">8 in stock</span>
+    </div>
+    <div class="cta-row">
+      <button class="ripple-btn" id="add-to-cart-btn" style="padding:18px;">🛒 Add to Cart</button>
+      <button class="ripple-btn ripple-btn-outline" id="buy-now-btn" style="padding:18px;">Buy Now</button>
+    </div>
+    <button class="wishlist-action-btn" id="wishlist-action-btn">
+      <span id="wish-icon">♡</span> <span id="wish-label">Save to Wishlist</span>
+    </button>
+    <div class="share-row">
+      <span class="share-label">Share:</span>
+      <button class="share-btn" id="share-btn">🔗 Copy Link</button>
+      <button class="share-btn" onclick="shareWhatsApp()">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+<!-- TABS -->
+<div class="tabs-section">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="details">Details</button>
+    <button class="tab-btn" data-tab="care">Care Guide</button>
+    <button class="tab-btn" data-tab="shipping">Shipping</button>
+  </div>
+  <div id="tab-details" class="tab-panel active">
+    <ul class="tab-list" id="tab-details-list">
+      <li>Crafted on a traditional potter's wheel by skilled artisans</li>
+      <li>Fired in a high-temperature kiln for premium durability</li>
+      <li>Non-toxic, lead-free earthy glaze — safe for food use</li>
+      <li>Each piece is unique — slight variations add character</li>
+      <li id="tab-dim-item">Dimensions: approx. 12cm × 9cm (varies per item)</li>
+      <li id="tab-weight-item">Weight: approx. 280–350g</li>
+    </ul>
+  </div>
+  <div id="tab-care" class="tab-panel">
+    <ul class="tab-list" id="care-list">
+      <li>Dishwasher safe — top rack recommended for longevity</li>
+      <li>Microwave safe — avoid sudden temperature changes</li>
+      <li>Hand washing with mild soap preferred to preserve the glaze</li>
+      <li>Do not soak in water for extended periods</li>
+      <li>Store in a cool, dry place away from direct sunlight</li>
+    </ul>
+  </div>
+  <div id="tab-shipping" class="tab-panel">
+    <ul class="tab-list">
+      <li>Orders dispatched within 2–3 business days</li>
+      <li>Standard delivery: 5–7 business days across India</li>
+      <li>Free shipping on orders above ₹2,000</li>
+      <li>Each piece is individually bubble-wrapped and packed in recycled kraft box</li>
+      <li>International shipping available — rates calculated at checkout</li>
+    </ul>
+  </div>
+</div>
+<!-- REVIEWS -->
+<div class="reviews-section" id="reviews-section">
+  <div class="reviews-header">
+    <h2>Customer Reviews</h2>
+    <div class="overall-rating">
+      <div class="rating-big" id="overall-rating-num">4.8</div>
+      <div>
+        <div class="stars" id="overall-stars" style="font-size:1.3rem;color:var(--primary);">★★★★★</div>
+        <div class="rating-breakdown" id="review-breakdown">Based on 24 reviews</div>
+      </div>
+    </div>
+  </div>
+  <div id="reviews-list"></div>
+</div>
+<!-- RECENTLY VIEWED -->
+<div class="recently-viewed" id="recently-viewed-section" style="display:none">
+  <div class="section-header" style="margin-top:20px">
+    <h2>Recently Viewed</h2>
+    <p>Pieces you've explored recently.</p>
+  </div>
+  <div class="grid-container" id="recently-viewed-grid"></div>
+</div>
+<!-- RELATED PRODUCTS -->
+<div class="section-header reveal">
+  <h2>You May Also Love</h2>
+  <p>More handcrafted pieces from our studio.</p>
+</div>
+<div class="grid-container reveal" id="related-grid"></div>
+<!-- FOOTER -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a><a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+<script>
+/* ── EXTENDED PRODUCT DATA ─────────────────────────────────────── */
+const PRODUCTS_DATA = [
+  {id:1,cat:'Vase',name:'Charcoal Pitcher',price:3840,
+   images:[
+     {src:'IMAGES/mini/insta-item6.jpg',fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item3.jpg',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/product-item4.jpg',fb:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:'Hand-thrown from locally sourced clay, the Charcoal Pitcher is a masterpiece of artisanal craft. Each piece carries the unique imprint of human hands — no two are ever identical. The rich charcoal glaze deepens beautifully over time, making it a living, evolving piece of art that grows with you.',
+   material:'Stoneware Clay · Lead-Free Charcoal Matte Glaze',
+   dimensions:'18cm Height × 12cm Diameter',
+   weight:'380g',stock:8,rating:4.8,reviewCount:24,
+   deliveryDays:5,sku:'SHR-VASE-001',
+   care:'Dishwasher safe (top rack). Microwave safe. Hand washing with mild soap preferred for longevity.',
+   reviews:[
+     {name:'Priya S.',rating:5,date:'Nov 2024',text:'Absolutely stunning! The charcoal finish is even more beautiful in person. Perfect addition to my minimalist kitchen.',verified:true},
+     {name:'Arun M.',rating:5,date:'Oct 2024',text:'Premium craftsmanship. The weight feels just right and the glaze has a beautiful matte finish.',verified:true},
+     {name:'Meera K.',rating:4,date:'Sep 2024',text:"Lovely piece. Slight variation in the glaze but that's the beauty of handmade pottery.",verified:true}
+   ]},
+  {id:2,cat:'Mug',name:'Signature Earthen Mug',price:1920,
+   images:[
+     {src:'IMAGES/mini/signature.avif',fb:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item2.jpg',fb:'https://images.unsplash.com/photo-1509469375259-faaaa13e6b70?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item5.jpg',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:'Start your morning ritual with the Signature Earthen Mug — a vessel that transforms every sip into a mindful moment. Hand-shaped with traditional wheel-throwing techniques, this mug sits perfectly in your palms, warming hands and hearts alike.',
+   material:'Stoneware Clay · Earthy Beige Matte Glaze',
+   dimensions:'9cm Height × 8cm Diameter · 320ml Capacity',
+   weight:'240g',stock:14,rating:4.9,reviewCount:47,
+   deliveryDays:5,sku:'SHR-MUG-002',
+   care:'Dishwasher safe. Microwave safe. Hand washing recommended for longevity. Not suitable for freezer.',
+   reviews:[
+     {name:'Kavita R.',rating:5,date:'Dec 2024',text:"My morning coffee has never tasted better! The mug feels so comfortable to hold.",verified:true},
+     {name:'Rajesh P.',rating:5,date:'Nov 2024',text:'Perfect weight and size. Bought two more as gifts.',verified:true},
+     {name:'Shreya A.',rating:5,date:'Oct 2024',text:'Beautiful earthy finish. Exactly as described and pictured.',verified:true}
+   ]},
+  {id:3,cat:'Vase',name:'Terracotta Vase',price:4400,
+   images:[
+     {src:'IMAGES/mini/tera.avif',fb:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/banner-image1 - Copy.jpg',fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item1.jpg',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:"The Terracotta Vase captures the very soul of our earth. Its warm reddish-brown hues echo the rich soil of artisan landscapes. Perfect for dried botanicals, fresh flowers, or simply as a sculptural object that anchors any room.",
+   material:'Terracotta Clay · Natural Burnished Finish',
+   dimensions:'24cm Height × 14cm Diameter',
+   weight:'520g',stock:5,rating:4.7,reviewCount:18,
+   deliveryDays:6,sku:'SHR-VASE-003',
+   care:'Hand wash only. Not microwave safe. Wipe with damp cloth. Seal with terracotta sealer for outdoor use.',
+   reviews:[
+     {name:'Anita V.',rating:5,date:'Dec 2024',text:'Gorgeous! The terracotta color is warm and rich. Goes perfectly with my boho decor.',verified:true},
+     {name:'Deepak S.',rating:4,date:'Nov 2024',text:'Great quality. Heavier than expected but feels very sturdy and premium.',verified:true}
+   ]},
+  {id:4,cat:'Bowl',name:'Speckled Bowl',price:2560,
+   images:[
+     {src:'IMAGES/mini/product-item8.jpg',fb:'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/sandstone.avif',fb:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item6.jpg',fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:"The Speckled Bowl brings artisanal beauty to your everyday dining. Its hand-speckled glaze creates a constellation of warm brown and cream tones — no two bowls are ever alike. Wide enough for generous servings, deep enough for comfort.",
+   material:'Stoneware Clay · Speckled Cream Glaze',
+   dimensions:'8cm Height × 18cm Diameter',
+   weight:'290g',stock:11,rating:4.6,reviewCount:33,
+   deliveryDays:5,sku:'SHR-BOWL-004',
+   care:'Dishwasher safe. Microwave safe. Oven safe up to 200°C. Hand washing preferred.',
+   reviews:[
+     {name:'Pooja M.',rating:5,date:'Jan 2025',text:'Perfect size for breakfast bowls. The speckle pattern is unique and beautiful.',verified:true},
+     {name:'Vikram C.',rating:4,date:'Dec 2024',text:'Sturdy and lovely. Great for everyday use and still feels special.',verified:true},
+     {name:'Nisha T.',rating:5,date:'Nov 2024',text:'Bought a set of 4. Each one is slightly different which is part of the charm.',verified:true}
+   ]},
+  {id:5,cat:'Bowl',name:'Sandstone Plate Set',price:5200,
+   images:[
+     {src:'IMAGES/mini/sandstone.avif',fb:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/product-item8.jpg',fb:'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item3.jpg',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:'Elevate your table setting with this stunning Sandstone Plate Set. Each plate in this set of 2 is hand-thrown and finished with a warm sandstone glaze that evokes sun-drenched desert landscapes. Perfect for fine dining or cherished daily rituals.',
+   material:'Stoneware Clay · Sandstone Matte Glaze · Set of 2',
+   dimensions:'3cm Height × 26cm Diameter (Each)',
+   weight:'420g each',stock:4,rating:4.9,reviewCount:12,
+   deliveryDays:7,sku:'SHR-BOWL-005',
+   care:'Dishwasher safe. Microwave safe. Oven safe up to 180°C. Handle with care.',
+   reviews:[
+     {name:'Sunita B.',rating:5,date:'Jan 2025',text:"These plates are works of art. My dinner table looks like a lifestyle magazine!",verified:true},
+     {name:'Ravi N.',rating:5,date:'Dec 2024',text:'Premium quality. The sandstone finish photographs beautifully.',verified:true}
+   ]},
+  {id:6,cat:'Mug',name:'Matcha Chawan Bowl',price:3040,
+   images:[
+     {src:'IMAGES/mini/Matcha Chawan.avif',fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/insta-item2.jpg',fb:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=800'},
+     {src:'IMAGES/mini/signature.avif',fb:'https://images.unsplash.com/photo-1509469375259-faaaa13e6b70?auto=format&fit=crop&q=80&w=800'}
+   ],
+   description:'Inspired by the ancient Japanese tea ceremony tradition, the Matcha Chawan Bowl is hand-shaped in the traditional chawan style. It cradles your matcha with both grace and warmth. The earthy green-grey glaze mirrors the color of the finest ceremonial matcha.',
+   material:'Stoneware Clay · Forest Green-Grey Glaze',
+   dimensions:'8cm Height × 14cm Diameter · 450ml Capacity',
+   weight:'310g',stock:9,rating:4.8,reviewCount:21,
+   deliveryDays:5,sku:'SHR-MUG-006',
+   care:'Hand wash recommended. Microwave safe. Avoid abrasive cleaners. Season with tea before first use.',
+   reviews:[
+     {name:'Yuki H.',rating:5,date:'Jan 2025',text:'As a matcha enthusiast, this bowl is perfect. The clay texture makes the tea taste even better!',verified:true},
+     {name:'Lena M.',rating:5,date:'Dec 2024',text:'Beautiful piece! The glaze color is exactly as shown and feels authentic.',verified:true},
+     {name:'Siddharth K.',rating:4,date:'Nov 2024',text:'Great for all hot beverages. Sturdy and well-made.',verified:true}
+   ]}
+];
+
+/* ── STATE ──────────────────────────────────────────────────────── */
+let cart=JSON.parse(localStorage.getItem('shristi_cart'))||[];
+let wishlist=JSON.parse(localStorage.getItem('shristi_wishlist'))||[];
+const user=JSON.parse(localStorage.getItem('shristi_user'))||null;
+const params=new URLSearchParams(window.location.search);
+const prodId=parseInt(params.get('id'))||1;
+const product=PRODUCTS_DATA.find(p=>p.id===prodId)||PRODUCTS_DATA[0];
+
+/* ── THEME ──────────────────────────────────────────────────────── */
+(function(){
+  const t=localStorage.getItem('shristi_theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.textContent=t==='dark'?'☀️':'🌙';
+})();
+document.getElementById('theme-toggle').addEventListener('click',function(){
+  const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);localStorage.setItem('shristi_theme',n);
+  this.textContent=n==='dark'?'☀️':'🌙';
+});
+
+/* ── COUNTS ──────────────────────────────────────────────────────── */
+function updateCounts(){
+  const cc=document.getElementById('cart-count'),wc=document.getElementById('wishlist-count');
+  if(cc)cc.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  if(wc)wc.textContent=wishlist.length;
+}
+updateCounts();
+
+/* ── AUTH ───────────────────────────────────────────────────────── */
+(function(){
+  const ai=document.getElementById('nav-auth-item'),pi=document.getElementById('nav-profile-item'),av=document.getElementById('header-avatar');
+  if(user){if(ai)ai.style.display='none';if(pi)pi.style.display='block';if(av)av.textContent=user.name.charAt(0).toUpperCase();}
+})();
+
+/* ── TOAST ──────────────────────────────────────────────────────── */
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show '+type;
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ── HELPERS ────────────────────────────────────────────────────── */
+function renderStars(rating){
+  return '★'.repeat(Math.floor(rating))+'☆'.repeat(5-Math.floor(rating));
+}
+function getDeliveryDate(days){
+  const d=new Date();d.setDate(d.getDate()+days);
+  return d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+}
+function formatPrice(p){return '₹'+p.toLocaleString('en-IN');}
+
+/* ── LOAD PRODUCT ───────────────────────────────────────────────── */
+(function loadProduct(){
+  // Breadcrumb
+  document.getElementById('bc-name').textContent=product.name;
+  document.title=product.name+' | Shristi Pottery';
+
+  // Gallery — main image
+  const mainImg=document.getElementById('main-product-img');
+  mainImg.src=product.images[0].src;
+  mainImg.onerror=()=>{mainImg.src=product.images[0].fb;};
+  mainImg.alt=product.name;
+
+  // Thumbnails
+  const thumbRow=document.getElementById('thumbnail-row');
+  thumbRow.innerHTML=product.images.map((img,i)=>`
+    <div class="thumb-item ${i===0?'active':''}" data-idx="${i}">
+      <img src="${img.src}" onerror="this.src='${img.fb}'" alt="${product.name} view ${i+1}" loading="lazy">
+    </div>`).join('');
+
+  thumbRow.querySelectorAll('.thumb-item').forEach(thumb=>{
+    thumb.addEventListener('click',function(){
+      const idx=parseInt(this.dataset.idx);
+      const img=product.images[idx];
+      const mainImg=document.getElementById('main-product-img');
+      mainImg.classList.add('fading');
+      setTimeout(()=>{
+        mainImg.src=img.src;mainImg.onerror=()=>{mainImg.src=img.fb;};
+        mainImg.classList.remove('fading');
+      },220);
+      thumbRow.querySelectorAll('.thumb-item').forEach(t=>t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Meta
+  document.getElementById('prod-cat').textContent=product.cat;
+  document.getElementById('prod-name').textContent=product.name;
+  document.getElementById('prod-price').textContent=formatPrice(product.price);
+  document.getElementById('prod-desc').textContent=product.description;
+  document.getElementById('prod-stars').textContent=renderStars(product.rating);
+  document.getElementById('prod-rating').textContent=product.rating;
+  document.getElementById('prod-review-count').textContent=product.reviewCount+' reviews';
+  document.getElementById('prod-sku').textContent='SKU: '+product.sku;
+  document.getElementById('delivery-date').textContent=getDeliveryDate(product.deliveryDays);
+  document.getElementById('s-material').textContent=product.material;
+  document.getElementById('s-dimensions').textContent=product.dimensions;
+  document.getElementById('s-weight').textContent=product.weight;
+  document.getElementById('tab-dim-item').textContent='Dimensions: '+product.dimensions;
+  document.getElementById('tab-weight-item').textContent='Weight: '+product.weight;
+
+  // Stock badge
+  const stockBadge=document.getElementById('stock-badge');
+  const stockText=document.getElementById('stock-text');
+  if(product.stock===0){
+    stockBadge.className='stock-badge out-stock';stockBadge.textContent='● Out of Stock';
+    if(stockText)stockText.textContent='Currently unavailable';
+  } else if(product.stock<=5){
+    stockBadge.className='stock-badge low-stock';stockBadge.textContent='● Only '+product.stock+' left';
+    if(stockText)stockText.textContent='Only '+product.stock+' left — order soon!';
+  } else {
+    stockBadge.className='stock-badge in-stock';stockBadge.textContent='● In Stock';
+    if(stockText)stockText.textContent=product.stock+' in stock';
+  }
+
+  // Care tab
+  const careList=document.getElementById('care-list');
+  if(careList){
+    const items=product.care.split('.'). filter(s=>s.trim().length>2);
+    careList.innerHTML=items.map(s=>`<li>${s.trim()}</li>`).join('');
+  }
+
+  // Reviews
+  loadReviews();
+
+  // Wishlist button state
+  syncWishlistBtn();
+
+  // Recently viewed
+  addToRecentlyViewed();
+  loadRecentlyViewed();
+
+  // Related products
+  loadRelated();
+})();
+
+/* ── QTY SELECTOR ───────────────────────────────────────────────── */
+document.getElementById('qty-plus').addEventListener('click',()=>{
+  const inp=document.getElementById('prod-qty');
+  if(parseInt(inp.value)<Math.max(product.stock,20))inp.value=parseInt(inp.value)+1;
+});
+document.getElementById('qty-minus').addEventListener('click',()=>{
+  const inp=document.getElementById('prod-qty');
+  if(parseInt(inp.value)>1)inp.value=parseInt(inp.value)-1;
+});
+
+/* ── ADD TO CART ─────────────────────────────────────────────────── */
+document.getElementById('add-to-cart-btn').addEventListener('click',()=>{
+  if(product.stock===0){showToast('Sorry, this item is out of stock.','error');return;}
+  const qty=parseInt(document.getElementById('prod-qty').value);
+  const existing=cart.find(i=>i.id===product.id);
+  if(existing)existing.qty+=qty;
+  else cart.push({id:product.id,cat:product.cat,name:product.name,price:product.price,img:product.images[0].src,fb:product.images[0].fb,qty});
+  localStorage.setItem('shristi_cart',JSON.stringify(cart));
+  updateCounts();
+  showToast('Added '+qty+'× '+product.name+' to cart ✓','success');
+});
+
+/* ── BUY NOW ─────────────────────────────────────────────────────── */
+document.getElementById('buy-now-btn').addEventListener('click',()=>{
+  if(product.stock===0){showToast('Sorry, this item is out of stock.','error');return;}
+  const qty=parseInt(document.getElementById('prod-qty').value);
+  const existing=cart.find(i=>i.id===product.id);
+  if(existing)existing.qty+=qty;
+  else cart.push({id:product.id,cat:product.cat,name:product.name,price:product.price,img:product.images[0].src,fb:product.images[0].fb,qty});
+  localStorage.setItem('shristi_cart',JSON.stringify(cart));
+  window.location.href='cart.html';
+});
+
+/* ── WISHLIST ────────────────────────────────────────────────────── */
+function syncWishlistBtn(){
+  const btn=document.getElementById('wishlist-action-btn');
+  const icon=document.getElementById('wish-icon');
+  const label=document.getElementById('wish-label');
+  const isW=wishlist.includes(product.id);
+  if(isW){icon.textContent='♥';label.textContent='Saved to Wishlist';btn.classList.add('wished');}
+  else{icon.textContent='♡';label.textContent='Save to Wishlist';btn.classList.remove('wished');}
+}
+document.getElementById('wishlist-action-btn').addEventListener('click',()=>{
+  if(wishlist.includes(product.id)){
+    wishlist=wishlist.filter(w=>w!==product.id);showToast('Removed from wishlist');
+  } else {
+    wishlist.push(product.id);showToast('Added to wishlist ♥');
+  }
+  localStorage.setItem('shristi_wishlist',JSON.stringify(wishlist));
+  updateCounts();syncWishlistBtn();
+});
+
+/* ── TABS ────────────────────────────────────────────────────────── */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ── REVIEWS ────────────────────────────────────────────────────── */
+function loadReviews(){
+  document.getElementById('overall-rating-num').textContent=product.rating;
+  document.getElementById('overall-stars').textContent=renderStars(product.rating);
+  document.getElementById('review-breakdown').textContent='Based on '+product.reviewCount+' reviews';
+  const list=document.getElementById('reviews-list');
+  list.innerHTML=product.reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-top">
+        <span class="reviewer">${r.name} ${r.verified?'<span class="verified-badge">✓ Verified</span>':''}</span>
+        <div style="text-align:right">
+          <div class="review-stars">${renderStars(r.rating)}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+      <p class="review-text">${r.text}</p>
+    </div>`).join('');
+}
+
+/* ── RECENTLY VIEWED ────────────────────────────────────────────── */
+function addToRecentlyViewed(){
+  let rv=JSON.parse(localStorage.getItem('shristi_recently_viewed'))||[];
+  rv=rv.filter(p=>p.id!==product.id);
+  rv.unshift({id:product.id,name:product.name,price:product.price,img:product.images[0].src,fb:product.images[0].fb,cat:product.cat});
+  rv=rv.slice(0,4);
+  localStorage.setItem('shristi_recently_viewed',JSON.stringify(rv));
+}
+function loadRecentlyViewed(){
+  const rv=JSON.parse(localStorage.getItem('shristi_recently_viewed'))||[];
+  const others=rv.filter(p=>p.id!==product.id);
+  if(others.length===0)return;
+  const sec=document.getElementById('recently-viewed-section');
+  const grid=document.getElementById('recently-viewed-grid');
+  if(sec)sec.style.display='block';
+  if(grid)grid.innerHTML=others.map(p=>`
+    <div class="card product-card">
+      <div class="img-wrap">
+        <img src="${p.img}" onerror="this.src='${p.fb}'" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span style="font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:5px">${p.cat}</span>
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price.toLocaleString('en-IN')}</p>
+        <a href="product.html?id=${p.id}" class="ripple-btn ripple-btn-outline view-details" style="width:100%;display:block" data-pid="${p.id}">View Details</a>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.view-details').forEach(l=>{
+    l.addEventListener('click',function(e){e.stopPropagation();window.location.href='product.html?id='+this.dataset.pid;});
+  });
+}
+
+/* ── RELATED PRODUCTS ───────────────────────────────────────────── */
+function loadRelated(){
+  const related=PRODUCTS_DATA.filter(p=>p.id!==product.id).slice(0,3);
+  const grid=document.getElementById('related-grid');
+  if(!grid)return;
+  grid.innerHTML=related.map(p=>{
+    const isW=wishlist.includes(p.id)?'active':'';
+    return `<div class="card product-card">
+      <button class="wishlist-btn ${isW}" data-id="${p.id}">♥</button>
+      <div class="img-wrap"><img src="${p.images[0].src}" onerror="this.src='${p.images[0].fb}'" alt="${p.name}" loading="lazy"></div>
+      <div class="product-info">
+        <span style="font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:5px">${p.cat}</span>
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price.toLocaleString('en-IN')}</p>
+        <a href="product.html?id=${p.id}" class="ripple-btn ripple-btn-outline view-details" style="width:100%;display:block" data-pid="${p.id}">View Details</a>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.wishlist-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const id=parseInt(btn.dataset.id);
+      if(wishlist.includes(id)){wishlist=wishlist.filter(w=>w!==id);btn.classList.remove('active');showToast('Removed from wishlist');}
+      else{wishlist.push(id);btn.classList.add('active');showToast('Added to wishlist ♥');}
+      localStorage.setItem('shristi_wishlist',JSON.stringify(wishlist));updateCounts();
+    });
+  });
+  grid.querySelectorAll('.view-details').forEach(l=>{
+    l.addEventListener('click',function(e){e.stopPropagation();window.location.href='product.html?id='+this.dataset.pid;});
+  });
+}
+
+/* ── SHARE ──────────────────────────────────────────────────────── */
+document.getElementById('share-btn').addEventListener('click',async()=>{
+  if(navigator.share){
+    try{await navigator.share({title:product.name+' | Shristi Pottery',text:'Check out this beautiful '+product.name+' from Shristi Pottery!',url:window.location.href});}
+    catch(e){}
+  } else {
+    navigator.clipboard.writeText(window.location.href).then(()=>showToast('Product link copied!','success')).catch(()=>showToast('Copy: '+window.location.href));
+  }
+});
+function shareWhatsApp(){
+  const url=encodeURIComponent(window.location.href);
+  const text=encodeURIComponent('Check out this beautiful '+product.name+' from Shristi Pottery! ');
+  window.open('https://wa.me/?text='+text+url,'_blank');
+}
+
+/* ── MOBILE MENU ────────────────────────────────────────────────── */
+document.getElementById('mobile-menu-btn').addEventListener('click',function(){
+  const ul=document.getElementById('nav-links');ul.classList.toggle('show');
+  this.textContent=ul.classList.contains('show')?'✕':'☰';
+});
+
+/* ── SCROLL + REVEAL ────────────────────────────────────────────── */
+const pb=document.getElementById('scroll-progress');
+function triggerReveals(){document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('active');});}
+window.addEventListener('scroll',()=>{const dh=document.documentElement.scrollHeight-window.innerHeight;if(pb&&dh>0)pb.style.width=(window.scrollY/dh*100)+'%';triggerReveals();},{passive:true});
+setTimeout(triggerReveals,120);
+
+/* ── CURSOR ──────────────────────────────────────────────────────── */
+const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{dot.style.left=ring.style.left=e.clientX+'px';dot.style.top=ring.style.top=e.clientY+'px';});
+  document.addEventListener('mouseover',e=>{ring.classList.toggle('hovering',!!e.target.closest('a,button,input,select,textarea'));});
+}
+/* ── RIPPLE ──────────────────────────────────────────────────────── */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.ripple-btn');
+  if(!btn||btn.classList.contains('view-details'))return;
+  const sp=document.createElement('span');const d=Math.max(btn.clientWidth,btn.clientHeight);const r=btn.getBoundingClientRect();
+  sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  sp.classList.add('ripple-effect');btn.appendChild(sp);setTimeout(()=>sp.remove(),600);
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body></html>
