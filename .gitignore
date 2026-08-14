@@ -1,0 +1,29 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+~$*
+
+# IDEs
+.vscode/
+.idea/
+
+# Node/JS tooling (future-proofing)
+node_modules/
+npm-debug.log*
+.env
+.env.*.local
+
+# Build artifacts
+dist/
+build/
+.cache/
+coverage/
+*.log
+
+# Secrets
+*.pem
+*.key
+*.crt
