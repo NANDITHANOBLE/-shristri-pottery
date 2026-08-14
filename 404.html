@@ -1,0 +1,437 @@
+<html data-type="html" data-identifier="a9d3f7c1-8e2b-4c5d-9f6a-0b1234567890" data-title="Shristi – 404.html" data-version="1" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 – Page Not Found | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;
+  --accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;
+  --shadow:0 12px 40px rgba(74,59,50,.08);
+  --header-bg:rgba(253,251,247,.9);
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --error:#e74c3c;--success:#2ecc71;
+}
+[data-theme="dark"]{
+  --bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;
+  --accent:#9fa889;--soft:#38322e;--card-bg:#24211f;
+  --shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer}
+a:hover{color:var(--primary)}
+ul{list-style:none}
+
+/* CURSOR */
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);transition:width .1s}
+
+/* TOAST */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap}
+.toast.show{bottom:40px}
+.toast.success{background:var(--success);color:#fff}
+
+/* BUTTONS */
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3)}
+.ripple-btn:hover{background-color:var(--primary-dark);transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,126,91,.4);color:#fff}
+.ripple-btn-outline{background-color:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none}
+.ripple-btn-outline:hover{background-color:var(--text);color:var(--bg)}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* HEADER */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover}
+.logo-text h1{font-size:2rem;line-height:1}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+nav{display:flex;align-items:center;gap:30px}
+nav ul{display:flex;gap:35px;align-items:center}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s}
+nav a:hover::after,nav a.active::after{width:100%}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s}
+.profile-avatar::after{display:none!important}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important}
+.controls{display:flex;align-items:center;gap:15px}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1)}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg)}
+.cart-wrapper{position:relative}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer}
+
+/* CENTERED CONTENT — exact original */
+.centered-content{text-align:center;max-width:800px;margin:0 auto;padding:80px 5%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+
+/* 404 NUMBER — exact original */
+.num-404{font-size:11rem;color:var(--primary);line-height:1;text-shadow:6px 6px 0 var(--soft);font-family:'Playfair Display',serif;font-weight:700;animation:float404 4s ease-in-out infinite;display:inline-block;position:relative}
+@keyframes float404{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* CRACK DECORATION */
+.crack-line{display:block;font-size:3rem;margin:-10px 0 20px;animation:wobble 3s ease-in-out infinite;display:inline-block}
+@keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* QUICK LINKS GRID */
+.quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:50px;width:100%;max-width:700px}
+.quick-link-card{padding:24px 16px;background:var(--card-bg);border:1px solid var(--soft);border-radius:12px;text-align:center;transition:var(--transition);box-shadow:var(--shadow);cursor:pointer}
+.quick-link-card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:0 16px 35px rgba(192,126,91,.15)}
+.ql-icon{font-size:2rem;margin-bottom:10px;display:block}
+.ql-label{font-size:.9rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--text)}
+
+/* SEARCH BAR */
+.search-wrap{display:flex;gap:0;max-width:480px;width:100%;margin:36px auto 0;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(192,126,91,.15)}
+.search-wrap input{flex:1;padding:15px 20px;border:2px solid var(--soft);border-right:none;border-radius:8px 0 0 8px;font-family:'Lora',serif;font-size:1rem;background:var(--bg);color:var(--text);outline:none;transition:border-color .3s}
+.search-wrap input:focus{border-color:var(--primary)}
+.search-wrap button{padding:15px 24px;background:var(--primary);color:#fff;border:none;border-radius:0 8px 8px 0;font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background .3s;white-space:nowrap}
+.search-wrap button:hover{background:var(--primary-dark)}
+
+/* PRODUCT STRIP */
+.product-strip{margin-top:70px;width:100%;text-align:left}
+.product-strip h3{font-size:1.6rem;margin-bottom:24px;text-align:center;font-family:'Playfair Display',serif}
+.strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px}
+.strip-card{background:var(--card-bg);border:1px solid var(--soft);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);cursor:pointer}
+.strip-card:hover{transform:translateY(-6px);border-color:var(--primary)}
+.strip-img{height:140px;overflow:hidden}
+.strip-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.strip-card:hover .strip-img img{transform:scale(1.08)}
+.strip-info{padding:14px}
+.strip-name{font-size:.9rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:4px}
+.strip-price{font-size:.85rem;color:var(--primary);font-weight:700}
+
+/* FOOTER */
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft)}
+  nav ul.show{display:flex}
+  .mobile-menu-btn{display:block}
+  .num-404{font-size:8rem}
+}
+@media(max-width:600px){
+  .num-404{font-size:6rem}
+  .quick-links{grid-template-columns:1fr 1fr}
+}
+</style>
+
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ 404 CONTENT — exact original centered-content ══════════════════════════ -->
+<div class="centered-content reveal" style="flex:1">
+
+  <!-- 404 NUMBER — exact original -->
+  <div class="num-404">404</div>
+  <span class="crack-line">🏺</span>
+
+  <!-- HEADING & TEXT — exact original -->
+  <h2 style="font-size:3rem;margin-bottom:20px">Oops! The clay has dried.</h2>
+  <p style="margin-bottom:14px;font-size:1.3rem;max-width:580px;line-height:1.8">
+    We couldn't find the page you're looking for. It might have been broken in the kiln, moved to a new shelf, or never fired at all.
+  </p>
+  <p style="color:var(--accent);font-size:1rem;margin-bottom:40px">
+    Error 404 — Page Not Found
+  </p>
+
+  <!-- PRIMARY CTA -->
+  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+    <a href="index.html" class="ripple-btn" style="padding:16px 44px;font-size:1.15rem">
+      🏡 Back to Homepage
+    </a>
+    <a href="catalog.html" class="ripple-btn ripple-btn-outline" style="padding:16px 44px;font-size:1.15rem">
+      🏺 Browse Collection
+    </a>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <input type="text" id="search-404" placeholder="Search for pottery…" autocomplete="off">
+    <button id="search-404-btn">Search</button>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-links">
+    <a href="catalog.html" class="quick-link-card">
+      <span class="ql-icon">🏺</span>
+      <span class="ql-label">Catalog</span>
+    </a>
+    <a href="cart.html" class="quick-link-card">
+      <span class="ql-icon">🛒</span>
+      <span class="ql-label">My Cart</span>
+    </a>
+    <a href="wishlist.html" class="quick-link-card">
+      <span class="ql-icon">♥</span>
+      <span class="ql-label">Wishlist</span>
+    </a>
+    <a href="profile.html" class="quick-link-card">
+      <span class="ql-icon">👤</span>
+      <span class="ql-label">My Profile</span>
+    </a>
+    <a href="about.html" class="quick-link-card">
+      <span class="ql-icon">📖</span>
+      <span class="ql-label">Our Story</span>
+    </a>
+    <a href="contact.html" class="quick-link-card">
+      <span class="ql-icon">✉️</span>
+      <span class="ql-label">Contact</span>
+    </a>
+  </div>
+
+  <!-- MINI PRODUCT STRIP -->
+  <div class="product-strip">
+    <h3>You might love these instead</h3>
+    <div class="strip-grid" id="strip-grid"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved. Crafted with care in India.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── SHARED DATA ────────────────────────────────────────────────── */
+  var PRODUCTS = [
+    {id:1,cat:'vase',name:'Charcoal Pitcher',     price:3840,
+     img:'IMAGES/mini/insta-item6.jpg',
+     fb:'https://images.unsplash.com/photo-1612196808214-b40c35a0ad73?auto=format&fit=crop&q=80&w=400'},
+    {id:2,cat:'mug', name:'Signature Earthen Mug',price:1920,
+     img:'IMAGES/mini/signature.avif',
+     fb:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=400'},
+    {id:3,cat:'vase',name:'Terracotta Vase',       price:4400,
+     img:'IMAGES/mini/tera.avif',
+     fb:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&q=80&w=400'},
+    {id:4,cat:'bowl',name:'Speckled Bowl',         price:2560,
+     img:'IMAGES/mini/product-item8.jpg',
+     fb:'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=400'},
+    {id:5,cat:'bowl',name:'Sandstone Plate Set',   price:5200,
+     img:'IMAGES/mini/sandstone.avif',
+     fb:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=400'},
+    {id:6,cat:'mug', name:'Matcha Chawan',         price:3040,
+     img:'IMAGES/mini/Matcha Chawan.avif',
+     fb:'https://images.unsplash.com/photo-1565193566173-7a0cb3d16149?auto=format&fit=crop&q=80&w=400'}
+  ];
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  var cart     = JSON.parse(localStorage.getItem('shristi_cart'))     || [];
+  var wishlist = JSON.parse(localStorage.getItem('shristi_wishlist')) || [];
+  var user     = JSON.parse(localStorage.getItem('shristi_user'))     || null;
+
+  /* ── THEME ─────────────────────────────────────────────────────── */
+  var savedTheme = localStorage.getItem('shristi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var themeBtn = document.getElementById('theme-toggle');
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', function () {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    localStorage.setItem('shristi_theme', n);
+    this.textContent = n === 'dark' ? '☀️' : '🌙';
+  });
+
+  /* ── COUNTS ────────────────────────────────────────────────────── */
+  function updateCounts() {
+    var cc = document.getElementById('cart-count');
+    var wc = document.getElementById('wishlist-count');
+    if (cc) cc.textContent = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (wc) wc.textContent = wishlist.length;
+  }
+  updateCounts();
+
+  /* ── AUTH UI ───────────────────────────────────────────────────── */
+  var ai = document.getElementById('nav-auth-item');
+  var pi = document.getElementById('nav-profile-item');
+  var av = document.getElementById('header-avatar');
+  if (user) {
+    if (ai) ai.style.display = 'none';
+    if (pi) pi.style.display = 'block';
+    if (av) av.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  /* ── TOAST ─────────────────────────────────────────────────────── */
+  function showToast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || 'success');
+    setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+    var ul = document.getElementById('nav-links');
+    ul.classList.toggle('show');
+    this.textContent = ul.classList.contains('show') ? '✕' : '☰';
+  });
+
+  /* ── SEARCH REDIRECT ───────────────────────────────────────────── */
+  function doSearch() {
+    var term = (document.getElementById('search-404').value || '').trim();
+    if (!term) { showToast('Please enter a search term.', 'success'); return; }
+    window.location.href = 'catalog.html?search=' + encodeURIComponent(term);
+  }
+  document.getElementById('search-404-btn').addEventListener('click', doSearch);
+  document.getElementById('search-404').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  /* ── MINI PRODUCT STRIP ─────────────────────────────────────────── */
+  var strip = document.getElementById('strip-grid');
+  if (strip) {
+    /* Pick 4 random products */
+    var shuffled = PRODUCTS.slice().sort(function () { return Math.random() - .5; }).slice(0, 4);
+    strip.innerHTML = shuffled.map(function (p) {
+      return (
+        '<a href="product.html?id=' + p.id + '" class="strip-card">' +
+          '<div class="strip-img">' +
+            '<img src="' + p.img + '" onerror="this.src=\'' + p.fb + '\'" alt="' + p.name + '" loading="lazy">' +
+          '</div>' +
+          '<div class="strip-info">' +
+            '<p class="strip-name">' + p.name + '</p>' +
+            '<p class="strip-price">₹' + p.price.toLocaleString('en-IN') + '</p>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  /* ── PARTICLES (floating clay bits) ───────────────────────────── */
+  var colors = ['#c07e5b','#eadbc8','#8f9779','#4a3b32','#d48b68'];
+  function spawnParticle() {
+    var el = document.createElement('div');
+    var size = Math.random() * 8 + 4;
+    el.style.cssText = [
+      'position:fixed',
+      'pointer-events:none',
+      'z-index:0',
+      'border-radius:' + (Math.random() > 0.5 ? '50%' : '3px'),
+      'width:' + size + 'px',
+      'height:' + size + 'px',
+      'background:' + colors[Math.floor(Math.random() * colors.length)],
+      'left:' + (Math.random() * 100) + 'vw',
+      'top:' + (Math.random() * 100) + 'vh',
+      'opacity:' + (Math.random() * 0.18 + 0.04),
+      'animation:particleDrift ' + (Math.random() * 12 + 8) + 's ease-in-out infinite',
+      'animation-delay:' + (Math.random() * 5) + 's'
+    ].join(';');
+    document.body.appendChild(el);
+  }
+
+  /* Inject particle keyframes */
+  var styleTag = document.createElement('style');
+  styleTag.textContent =
+    '@keyframes particleDrift{' +
+      '0%{transform:translate(0,0) rotate(0deg)}' +
+      '33%{transform:translate(' + (Math.random()*40-20) + 'px,' + (Math.random()*40-20) + 'px) rotate(120deg)}' +
+      '66%{transform:translate(' + (Math.random()*40-20) + 'px,' + (Math.random()*40-20) + 'px) rotate(240deg)}' +
+      '100%{transform:translate(0,0) rotate(360deg)}' +
+    '}';
+  document.head.appendChild(styleTag);
+  for (var i = 0; i < 18; i++) spawnParticle();
+
+  /* ── SCROLL PROGRESS & REVEAL ──────────────────────────────────── */
+  var progBar = document.getElementById('scroll-progress');
+  function triggerReveals() {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    var dh = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && dh > 0) progBar.style.width = (window.scrollY / dh * 100) + '%';
+    triggerReveals();
+  }, { passive: true });
+  setTimeout(triggerReveals, 100);
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  var dot  = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      dot.style.left  = ring.style.left  = e.clientX + 'px';
+      dot.style.top   = ring.style.top   = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', function (e) {
+      ring.classList.toggle('hovering', !!e.target.closest('a,button,input,select,textarea'));
+    });
+  }
+
+  /* ── RIPPLE ────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ripple-btn');
+    if (!btn || btn.disabled) return;
+    var sp = document.createElement('span');
+    var d  = Math.max(btn.clientWidth, btn.clientHeight);
+    var r  = btn.getBoundingClientRect();
+    sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    sp.classList.add('ripple-effect');
+    btn.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 600);
+  });
+
+  /* ── YEAR ──────────────────────────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+}); // end DOMContentLoaded
+</script>
+
+</body></html>
