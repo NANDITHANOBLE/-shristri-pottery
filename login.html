@@ -1,0 +1,236 @@
+<html data-type="html" data-identifier="4d098925-9276-481c-8c95-5a62e8288569" data-title="Shristi – login.html" data-version="5" width="1440" height="900" lang="en"><head></head><body>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Shristi Pottery</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@600;700&amp;family=Quattrocento:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--text:#4a3b32;--primary:#c07e5b;--primary-dark:#a66645;--accent:#8f9779;--soft:#eadbc8;--card-bg:#ffffff;--shadow:0 12px 40px rgba(74,59,50,.08);--header-bg:rgba(253,251,247,.9);--transition:all .4s cubic-bezier(.25,.8,.25,1);--error:#e74c3c;--success:#2ecc71;}
+[data-theme="dark"]{--bg:#1a1817;--text:#e6dfd7;--primary:#d48b68;--primary-dark:#b87555;--accent:#9fa889;--soft:#38322e;--card-bg:#24211f;--shadow:0 15px 45px rgba(0,0,0,.4);--header-bg:rgba(26,24,23,.9);}
+html{overflow-x:hidden;}*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .4s,color .4s;min-height:100vh;}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.5px;}
+a{text-decoration:none;color:var(--text);transition:var(--transition);cursor:pointer;}a:hover{color:var(--primary);}
+ul{list-style:none;}img{max-width:100%;height:auto;}
+@media(pointer:fine){body,a,button,input,select,textarea,label{cursor:none;}}
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--primary);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,background-color .3s,border-color .3s;}
+.cursor-ring.hovering{width:50px;height:50px;background-color:rgba(192,126,91,.15);border-color:transparent;}
+.scroll-progress-container{position:fixed;top:0;left:0;width:100%;height:4px;z-index:10002;}
+.scroll-progress-bar{height:100%;width:0%;background:var(--primary);}
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:16px 32px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:bottom .5s cubic-bezier(.68,-.55,.265,1.55);z-index:2000;font-weight:600;font-family:'Playfair Display',serif;white-space:nowrap;max-width:90vw;}
+.toast.show{bottom:40px;}.toast.error{background:var(--error);color:#fff;}.toast.success{background:var(--success);color:#fff;}
+.ripple-btn{position:relative;overflow:hidden;display:inline-block;background-color:var(--primary);color:#fff;padding:14px 32px;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;letter-spacing:.5px;transition:var(--transition);text-align:center;cursor:pointer;box-shadow:0 4px 15px rgba(192,126,91,.3);}
+.ripple-btn:hover:not(:disabled){background-color:var(--primary-dark);transform:translateY(-3px);color:#fff;}
+.ripple-btn:disabled{background:var(--soft);color:var(--accent);cursor:not-allowed;box-shadow:none;transform:none;}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none;}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0;}}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.8,.25,1);}
+.reveal.active{opacity:1;transform:translateY(0);}
+/* ═══ HEADER — IDENTICAL TO CATALOG ═══ */
+header{position:sticky;top:0;background-color:var(--header-bg);backdrop-filter:blur(15px);border-bottom:1px solid var(--soft);z-index:1000;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;}
+.logo-container{display:flex;align-items:center;gap:15px;cursor:pointer;}
+.logo-img{height:50px;width:50px;border-radius:6px;object-fit:cover;}
+.logo-text h1{font-size:2rem;line-height:1;}
+.logo-text p{font-size:.75rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+nav{display:flex;align-items:center;gap:30px;}
+nav ul{display:flex;gap:35px;align-items:center;}
+nav a{font-family:'Playfair Display',serif;font-size:1.15rem;position:relative;padding:5px 0;font-weight:600;}
+nav a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s cubic-bezier(.25,.8,.25,1);}
+nav a:hover::after,nav a.active::after{width:100%;}
+.profile-avatar{width:38px;height:38px;background:var(--primary);color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:bold;text-decoration:none!important;box-shadow:0 4px 10px rgba(192,126,91,.3);transition:transform .3s;}
+.profile-avatar::after{display:none!important;}
+.profile-avatar:hover{transform:scale(1.1);color:#fff!important;}
+.controls{display:flex;align-items:center;gap:15px;}
+.icon-btn{background:none;border:none;font-size:1.3rem;color:var(--text);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:var(--transition);cursor:pointer;}
+.icon-btn:hover{background:var(--soft);color:var(--primary);transform:rotate(10deg) scale(1.1);}
+.cart-badge{background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:50%;position:absolute;top:-5px;right:-12px;font-weight:bold;border:2px solid var(--header-bg);}
+.cart-wrapper{position:relative;}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.8rem;color:var(--text);cursor:pointer;}
+.page-bg{min-height:calc(100vh - 85px);display:flex;align-items:center;justify-content:center;padding:40px 5%;position:relative;overflow:hidden;}
+.bg-blob{position:absolute;border-radius:50%;opacity:.35;pointer-events:none;filter:blur(60px);}
+.form-container{max-width:550px;margin:0 auto;background:var(--card-bg);padding:50px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--soft);text-align:center;position:relative;overflow:hidden;width:100%;}
+.form-container::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(192,126,91,.06);border-radius:50%;pointer-events:none;}
+.form-container::after{content:'';position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;background:rgba(143,151,121,.05);border-radius:50%;pointer-events:none;}
+.form-container h2{margin-bottom:12px;color:var(--primary);font-size:2.5rem;}
+.input-group{margin-bottom:24px;text-align:left;position:relative;}
+.input-group label{display:block;margin-bottom:8px;font-size:.95rem;font-weight:600;color:var(--text);}
+.input-group input{width:100%;padding:14px;border:2px solid var(--soft);border-radius:8px;font-family:'Lora',serif;font-size:1rem;background:var(--bg);color:var(--text);transition:all .3s ease;}
+.input-group input:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 5px rgba(192,126,91,.1),0 0 10px rgba(192,126,91,.2);transform:translateY(-2px);}
+.input-group input.invalid{border-color:var(--error)!important;animation:shake .35s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.err-msg{font-size:.8rem;color:var(--error);margin-top:5px;display:none;font-weight:600;}
+.err-msg.visible{display:block;}
+.divider{display:flex;align-items:center;gap:15px;margin:28px 0;}
+.divider span{flex:1;height:1px;background:var(--soft);}
+.divider p{font-size:.85rem;color:var(--accent);font-weight:600;white-space:nowrap;}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px;border:1.5px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--text);font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);margin-bottom:12px;}
+.social-btn:hover{border-color:var(--primary);background:rgba(192,126,91,.05);transform:translateY(-2px);}
+.social-btn:last-child{margin-bottom:0;}
+.trust-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:28px;border-top:1px solid var(--soft);}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--accent);font-weight:600;}
+footer{background-color:var(--card-bg);color:var(--text);border-top:1px solid var(--soft);padding:70px 5%;text-align:center;}
+footer .footer-links{display:flex;justify-content:center;gap:25px;margin:25px 0;font-weight:600;flex-wrap:wrap;}
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--card-bg);flex-direction:column;padding:20px 0;box-shadow:0 15px 30px rgba(0,0,0,.1);border-top:1px solid var(--soft);z-index:999;}
+  nav ul.show{display:flex;}
+  .mobile-menu-btn{display:block;}
+  .form-container{padding:36px 28px;}
+}
+@media(max-width:600px){
+  .form-container{padding:28px 18px;}
+  .form-container h2{font-size:2rem;}
+  .page-bg{padding:24px 4%;}
+}
+</style>
+
+
+<div class="scroll-progress-container"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="toast" class="toast"></div>
+<!-- ═══ HEADER — IDENTICAL TO CATALOG ═══ -->
+<header>
+  <a href="index.html" class="logo-container">
+    <img src="images/logo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;q=80&amp;w=100'" alt="Shristi Logo" class="logo-img">
+    <div class="logo-text"><h1>Shristi</h1><p>Art that blooms from Earth</p></div>
+  </a>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-item"><a href="login.html" class="active">Login</a></li>
+      <li id="nav-profile-item" style="display:none">
+        <a href="profile.html" class="profile-avatar" id="header-avatar">U</a>
+      </li>
+    </ul>
+    <div class="controls">
+      <button id="theme-toggle" class="icon-btn">🌙</button>
+      <a href="wishlist.html" class="icon-btn cart-wrapper">
+        <span style="font-size:1.4rem">♥</span>
+        <span id="wishlist-count" class="cart-badge" style="background:#e74c3c">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-wrapper">
+        🛒<span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+</header>
+<div class="page-bg">
+  <div class="bg-blob" style="width:380px;height:380px;background:var(--soft);top:-100px;left:-100px;"></div>
+  <div class="bg-blob" style="width:280px;height:280px;background:rgba(143,151,121,.25);bottom:-60px;right:-60px;"></div>
+  <div class="form-container reveal" style="width:100%">
+    <div style="margin-bottom:28px">
+      <div style="width:60px;height:60px;background:var(--primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 16px;box-shadow:0 6px 18px rgba(192,126,91,.3)">🏺</div>
+      <h2>Welcome Back</h2>
+      <p style="margin-top:10px;color:var(--accent);font-size:1.05rem;line-height:1.6">Sign in to access your orders, wishlist, and earthy collection.</p>
+    </div>
+    <form id="login-form" novalidate="">
+      <div class="input-group">
+        <label for="log-email">Email Address</label>
+        <input type="email" id="log-email" placeholder="you@example.com" autocomplete="email">
+        <p class="err-msg" id="err-email">Please enter a valid email address.</p>
+      </div>
+      <button type="submit" class="ripple-btn" id="login-btn" style="width:100%;padding:16px;font-size:1.15rem">Send Verification Code</button>
+      <p style="margin-top:28px;font-size:1.05rem">Don't have an account? <a href="signup.html" style="color:var(--primary);font-weight:bold">Sign up</a></p>
+    </form>
+    <div class="divider"><span></span><p>or continue with</p><span></span></div>
+    <button class="social-btn" id="google-btn"><span>🔵</span> Continue with Google</button>
+    <button class="social-btn" id="phone-btn"><span>📱</span> Continue with Phone</button>
+    <div class="trust-row">
+      <div class="trust-item">🔒 Secure Login</div>
+      <div class="trust-item">🚫 No Password</div>
+      <div class="trust-item">✉️ OTP via Email</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <h2 class="brand-font" style="font-size:2.5rem">Shristi</h2>
+  <p style="font-size:1.1rem;margin-top:10px;color:var(--accent);font-family:'Playfair Display',serif;font-style:italic">Art that blooms from Earth</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="catalog.html">Catalog</a>
+    <a href="wishlist.html">Wishlist</a><a href="about.html">About</a>
+  </div>
+  <p style="font-size:.95rem;color:var(--accent);margin-top:40px">© <span id="year"></span> Shristi Pottery. All Rights Reserved.</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const cart=JSON.parse(localStorage.getItem('shristi_cart'))||[];
+  const wishlist=JSON.parse(localStorage.getItem('shristi_wishlist'))||[];
+  const user=JSON.parse(localStorage.getItem('shristi_user'))||null;
+  if(user){window.location.href='profile.html';return;}
+  const st=localStorage.getItem('shristi_theme')||'light';
+  document.documentElement.setAttribute('data-theme',st);
+  const tb=document.getElementById('theme-toggle');
+  tb.textContent=st==='dark'?'☀️':'🌙';
+  tb.addEventListener('click',function(){
+    const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);localStorage.setItem('shristi_theme',n);
+    this.textContent=n==='dark'?'☀️':'🌙';
+  });
+  const cc=document.getElementById('cart-count'),wc=document.getElementById('wishlist-count');
+  if(cc)cc.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  if(wc)wc.textContent=wishlist.length;
+  function showToast(msg,type='success'){
+    const t=document.getElementById('toast');
+    t.textContent=msg;t.className='toast show '+type;
+    setTimeout(()=>t.classList.remove('show'),3500);
+  }
+  document.getElementById('mobile-menu-btn').addEventListener('click',function(){
+    const ul=document.getElementById('nav-links');ul.classList.toggle('show');
+    this.textContent=ul.classList.contains('show')?'✕':'☰';
+  });
+  document.getElementById('log-email').addEventListener('input',function(){
+    this.classList.remove('invalid');
+    document.getElementById('err-email').classList.remove('visible');
+  });
+  document.getElementById('login-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    const emailEl=document.getElementById('log-email');
+    const email=(emailEl.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      emailEl.classList.add('invalid');
+      document.getElementById('err-email').classList.add('visible');
+      emailEl.focus();
+      showToast('Please enter a valid email address.','error');
+      return;
+    }
+    emailEl.classList.remove('invalid');
+    document.getElementById('err-email').classList.remove('visible');
+    const btn=document.getElementById('login-btn');
+    btn.disabled=true;btn.textContent='⏳ Sending code…';
+    /* OTP stored — NOT displayed on this page */
+    const otp=Math.floor(100000+Math.random()*900000).toString();
+    localStorage.setItem('shristi_otp',JSON.stringify({code:otp,email:email,name:email.split('@')[0],type:'login',expiresAt:Date.now()+60*1000}));
+    setTimeout(()=>{
+      showToast('Verification code sent to '+email,'success');
+      setTimeout(()=>window.location.href='otp.html',900);
+    },1200);
+  });
+  document.getElementById('google-btn').addEventListener('click',()=>showToast('Google sign-in coming soon 🔵','success'));
+  document.getElementById('phone-btn').addEventListener('click',()=>showToast('Phone sign-in coming soon 📱','success'));
+  const pb=document.getElementById('scroll-progress');
+  function triggerReveals(){document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('active');});}
+  window.addEventListener('scroll',()=>{const dh=document.documentElement.scrollHeight-window.innerHeight;if(pb&&dh>0)pb.style.width=(window.scrollY/dh*100)+'%';triggerReveals();},{passive:true});
+  setTimeout(triggerReveals,100);
+  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+  if(window.matchMedia('(pointer:fine)').matches){
+    document.addEventListener('mousemove',e=>{dot.style.left=ring.style.left=e.clientX+'px';dot.style.top=ring.style.top=e.clientY+'px';});
+    document.addEventListener('mouseover',e=>{ring.classList.toggle('hovering',!!e.target.closest('a,button,input,select,textarea'));});
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.ripple-btn');if(!btn||btn.disabled)return;
+    const sp=document.createElement('span');const d=Math.max(btn.clientWidth,btn.clientHeight);const r=btn.getBoundingClientRect();
+    sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    sp.classList.add('ripple-effect');btn.appendChild(sp);setTimeout(()=>sp.remove(),600);
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+});
+</script>
+
+</body></html>
